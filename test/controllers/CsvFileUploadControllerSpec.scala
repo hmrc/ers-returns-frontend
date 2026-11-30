@@ -271,7 +271,6 @@ class CsvFileUploadControllerSpec
 
       withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
         await(csvFileUploadController.uploadFilePage()(testFakeRequest))
-        println(captureEvents)
         assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
       }
 
@@ -316,7 +315,6 @@ class CsvFileUploadControllerSpec
 
       withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
         await(csvFileUploadController.uploadFilePage()(testFakeRequest))
-        println(captureEvents)
         assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
       }
 
