@@ -126,6 +126,7 @@ class CsvFileUploadControllerSpec
   when(mockAuditEvents.auditSelectedCsvRadioButtons(any())(using any())).thenReturn(Future.successful(Success))
 
   "uploadFilePage" should {
+
     "display file upload page" when {
       "form data is successfully retrieved from upscan" in {
         when(
@@ -186,179 +187,259 @@ class CsvFileUploadControllerSpec
       }
     }
 
-    val upscanIds: List[UpscanIds] = List(
+    val upscanCsopIds: List[UpscanIds] = List(
       UpscanIds(UploadId("123"), "file0", NotStarted),
       UpscanIds(UploadId("456"), "file1", NotStarted),
       UpscanIds(UploadId("789"), "file2", NotStarted)
     )
 
-    "log the selected csv files" in {
+    "uploadFilePage when useV4andV5Scheme is enabled" should {
 
-      val expectedLogMessage = "[CsvFileUploadController][uploadFilePage] The following files were selected to be " +
-        "uploaded: Other_Grants_V4.csv, Other_Options_V4.csv, Other_Acquisition_V4.csv"
+      "log the selected V4 OTHER csv files" in {
+        when(mockAppConfig.useV4andV5Scheme).thenReturn(true)
+        when(mockAppConfig.useV6andV7Scheme).thenReturn(false)
+        val expectedLogMessage = "[CsvFileUploadController][uploadFilePage] The following files were selected to be " +
+          "uploaded: Other_Grants_V4.csv, Other_Options_V4.csv, Other_Acquisition_V4.csv"
 
-      when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
-        .thenReturn(Future.successful(UpscanCsvFilesList(upscanIds)))
+        when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
+          .thenReturn(Future.successful(UpscanCsvFilesList(upscanCsopIds)))
 
-      withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
-        await(csvFileUploadController.uploadFilePage()(testFakeRequest))
-        assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
+        withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
+          await(csvFileUploadController.uploadFilePage()(testFakeRequest))
+          assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
+        }
+
+        verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
+          meq(List("Other_Grants_V4.csv", "Other_Options_V4.csv", "Other_Acquisition_V4.csv"))
+        )(using any())
       }
 
-      verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
-        meq(List("Other_Grants_V4.csv", "Other_Options_V4.csv", "Other_Acquisition_V4.csv"))
-      )(using any())
-    }
-
-    "log the selected csv files for SIP V7 when useV6andV7Scheme is enabled" in {
-
-      val sipV7RequestObject = ersRequestObject.copy(
-        taxYear = Some("2024/25"),
-        schemeName = Some("Sip"),
-        schemeType = Some("SIP")
-      )
-
-      when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
-        .thenReturn(Future.successful(sipV7RequestObject))
-      when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
-      when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
-
-      val upscanSipIds: List[UpscanIds] = List(
-        UpscanIds(UploadId("123"), "file0", NotStarted),
-        UpscanIds(UploadId("456"), "file1", NotStarted)
-      )
-      val expectedLogMessage            = "[CsvFileUploadController][uploadFilePage] The following files were selected to be " +
-        "uploaded: SIP_Awards_V7.csv, SIP_Out_V7.csv"
-
-      when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
-        .thenReturn(Future.successful(UpscanCsvFilesList(upscanSipIds)))
-
-      withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
-        await(csvFileUploadController.uploadFilePage()(testFakeRequest))
-        assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
-      }
-
-      verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
-        meq(List("SIP_Awards_V7.csv", "SIP_Out_V7.csv"))
-      )(using any[HeaderCarrier])
-
-    }
-
-    "log the selected csv files for SAYE V7 when useV6andV7Scheme is enabled" in {
-
-      val sayeV7RequestObject = ersRequestObject.copy(
-        taxYear = Some("2024/25"),
-        schemeName = Some("Saye"),
-        schemeType = Some("SAYE")
-      )
-
-      when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
-        .thenReturn(Future.successful(sayeV7RequestObject))
-      when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
-      when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
-
-      val upscanSipIds: List[UpscanIds] = List(
-        UpscanIds(UploadId("123"), "file0", NotStarted),
-        UpscanIds(UploadId("456"), "file1", NotStarted),
-        UpscanIds(UploadId("789"), "file2", NotStarted)
-      )
-      val expectedLogMessage            =
-        "[CsvFileUploadController][uploadFilePage] The following files were selected to be uploaded: " +
-          "SAYE_Granted_V7.csv, SAYE_RCL_V7.csv, SAYE_Exercised_V7.csv"
-
-      when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
-        .thenReturn(Future.successful(UpscanCsvFilesList(upscanSipIds)))
-
-      withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
-        await(csvFileUploadController.uploadFilePage()(testFakeRequest))
-        assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
-      }
-
-      verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
-        meq(
-          List(
-            "SAYE_Granted_V7.csv",
-            "SAYE_RCL_V7.csv",
-            "SAYE_Exercised_V7.csv"
-          )
+      "log the selected csv files for CSOP V5" in {
+        when(mockAppConfig.useV4andV5Scheme).thenReturn(true)
+        when(mockAppConfig.useV6andV7Scheme).thenReturn(false)
+        val csopV5RequestObject = ersRequestObject.copy(
+          taxYear = Some("2024/25"),
+          schemeName = Some("Csop"),
+          schemeType = Some("CSOP")
         )
-      )(using any[HeaderCarrier])
 
+        when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
+          .thenReturn(Future.successful(csopV5RequestObject))
+
+        val expectedLogMessage = "[CsvFileUploadController][uploadFilePage] The following files were selected to be " +
+          "uploaded: CSOP_OptionsGranted_V5.csv, CSOP_OptionsRCL_V5.csv, CSOP_OptionsExercised_V5.csv"
+
+        when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
+          .thenReturn(Future.successful(UpscanCsvFilesList(upscanCsopIds)))
+
+        withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
+          await(csvFileUploadController.uploadFilePage()(testFakeRequest))
+          assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
+        }
+
+        verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
+          meq(List("CSOP_OptionsGranted_V5.csv", "CSOP_OptionsRCL_V5.csv", "CSOP_OptionsExercised_V5.csv"))
+        )(using any())
+
+      }
     }
 
-    "log the selected csv files for EMI V7 when useV6andV7Scheme is enabled" in {
+    "uploadFilePage when useV6andV7Scheme is enabled" should {
 
-      val emiV7RequestObject = ersRequestObject.copy(
-        taxYear = Some("2024/25"),
-        schemeName = Some("Emi"),
-        schemeType = Some("EMI")
-      )
-
-      when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
-        .thenReturn(Future.successful(emiV7RequestObject))
-      when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
-      when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
-
-      val upscanSipIds: List[UpscanIds] = List(
-        UpscanIds(UploadId("123"), "file0", NotStarted),
-        UpscanIds(UploadId("456"), "file1", NotStarted),
-        UpscanIds(UploadId("789"), "file2", NotStarted),
-        UpscanIds(UploadId("000"), "file3", NotStarted),
-        UpscanIds(UploadId("745"), "file4", NotStarted)
-      )
-      val expectedLogMessage            =
-        "[CsvFileUploadController][uploadFilePage] The following files were selected to be uploaded: " +
-          "EMI40_Adjustments_V7.csv, EMI40_Replaced_V7.csv, EMI40_RLC_V7.csv, EMI40_NonTaxable_V7.csv, EMI40_Taxable_V7.csv"
-
-      when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
-        .thenReturn(Future.successful(UpscanCsvFilesList(upscanSipIds)))
-
-      withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
-        await(csvFileUploadController.uploadFilePage()(testFakeRequest))
-        assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
-      }
-
-      verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
-        meq(
-          List(
-            "EMI40_Adjustments_V7.csv",
-            "EMI40_Replaced_V7.csv",
-            "EMI40_RLC_V7.csv",
-            "EMI40_NonTaxable_V7.csv",
-            "EMI40_Taxable_V7.csv"
-          )
+      "log the selected csv files for SIP V7" in {
+        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
+        when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
+        val sipV7RequestObject = ersRequestObject.copy(
+          taxYear = Some("2024/25"),
+          schemeName = Some("Sip"),
+          schemeType = Some("SIP")
         )
-      )(using any[HeaderCarrier])
 
-    }
+        when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
+          .thenReturn(Future.successful(sipV7RequestObject))
 
-    "log the selected csv files for v5 tax years" in {
+        val upscanSipIds: List[UpscanIds] = List(
+          UpscanIds(UploadId("123"), "file0", NotStarted),
+          UpscanIds(UploadId("456"), "file1", NotStarted)
+        )
+        val expectedLogMessage = "[CsvFileUploadController][uploadFilePage] The following files were selected to be " +
+          "uploaded: SIP_Awards_V7.csv, SIP_Out_V7.csv"
 
-      val csopV5RequestObject = ersRequestObject.copy(
-        taxYear = Some("2024/25"),
-        schemeName = Some("Csop"),
-        schemeType = Some("CSOP")
-      )
+        when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
+          .thenReturn(Future.successful(UpscanCsvFilesList(upscanSipIds)))
 
-      when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
-        .thenReturn(Future.successful(csopV5RequestObject))
-      when(mockAppConfig.useV4andV5Scheme).thenReturn(true)
-      when(mockAppConfig.useV6andV7Scheme).thenReturn(false)
+        withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
+          await(csvFileUploadController.uploadFilePage()(testFakeRequest))
+          assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
+        }
 
-      val expectedLogMessage = "[CsvFileUploadController][uploadFilePage] The following files were selected to be " +
-        "uploaded: CSOP_OptionsGranted_V5.csv, CSOP_OptionsRCL_V5.csv, CSOP_OptionsExercised_V5.csv"
+        verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
+          meq(List("SIP_Awards_V7.csv", "SIP_Out_V7.csv"))
+        )(using any[HeaderCarrier])
 
-      when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
-        .thenReturn(Future.successful(UpscanCsvFilesList(upscanIds)))
-
-      withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
-        await(csvFileUploadController.uploadFilePage()(testFakeRequest))
-        assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
       }
 
-      verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
-        meq(List("CSOP_OptionsGranted_V5.csv", "CSOP_OptionsRCL_V5.csv", "CSOP_OptionsExercised_V5.csv"))
-      )(using any())
+      "log the selected csv files for SAYE V7" in {
+        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
+        when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
+
+        val sayeV7RequestObject = ersRequestObject.copy(
+          taxYear = Some("2024/25"),
+          schemeName = Some("Saye"),
+          schemeType = Some("SAYE")
+        )
+
+        when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
+          .thenReturn(Future.successful(sayeV7RequestObject))
+
+        val upscanSipIds: List[UpscanIds] = List(
+          UpscanIds(UploadId("123"), "file0", NotStarted),
+          UpscanIds(UploadId("456"), "file1", NotStarted),
+          UpscanIds(UploadId("789"), "file2", NotStarted)
+        )
+        val expectedLogMessage =
+          "[CsvFileUploadController][uploadFilePage] The following files were selected to be uploaded: " +
+            "SAYE_Granted_V7.csv, SAYE_RCL_V7.csv, SAYE_Exercised_V7.csv"
+
+        when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
+          .thenReturn(Future.successful(UpscanCsvFilesList(upscanSipIds)))
+
+        withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
+          await(csvFileUploadController.uploadFilePage()(testFakeRequest))
+          assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
+        }
+
+        verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
+          meq(
+            List(
+              "SAYE_Granted_V7.csv",
+              "SAYE_RCL_V7.csv",
+              "SAYE_Exercised_V7.csv"
+            )
+          )
+        )(using any[HeaderCarrier])
+
+      }
+
+      "log the selected csv files for EMI V7" in {
+        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
+        when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
+
+        val emiV7RequestObject = ersRequestObject.copy(
+          taxYear = Some("2024/25"),
+          schemeName = Some("Emi"),
+          schemeType = Some("EMI")
+        )
+
+        when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
+          .thenReturn(Future.successful(emiV7RequestObject))
+
+        val upscanSipIds: List[UpscanIds] = List(
+          UpscanIds(UploadId("123"), "file0", NotStarted),
+          UpscanIds(UploadId("456"), "file1", NotStarted),
+          UpscanIds(UploadId("789"), "file2", NotStarted),
+          UpscanIds(UploadId("000"), "file3", NotStarted),
+          UpscanIds(UploadId("745"), "file4", NotStarted)
+        )
+        val expectedLogMessage =
+          "[CsvFileUploadController][uploadFilePage] The following files were selected to be uploaded: " +
+            "EMI40_Adjustments_V7.csv, EMI40_Replaced_V7.csv, EMI40_RLC_V7.csv, EMI40_NonTaxable_V7.csv, EMI40_Taxable_V7.csv"
+
+        when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
+          .thenReturn(Future.successful(UpscanCsvFilesList(upscanSipIds)))
+
+        withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
+          await(csvFileUploadController.uploadFilePage()(testFakeRequest))
+          assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
+        }
+
+        verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
+          meq(
+            List(
+              "EMI40_Adjustments_V7.csv",
+              "EMI40_Replaced_V7.csv",
+              "EMI40_RLC_V7.csv",
+              "EMI40_NonTaxable_V7.csv",
+              "EMI40_Taxable_V7.csv"
+            )
+          )
+        )(using any[HeaderCarrier])
+
+      }
+
+      "log the selected csv files for CSOP V7" in {
+        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
+        when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
+
+        val csopV7RequestObject = ersRequestObject.copy(
+          taxYear = Some("2024/25"),
+          schemeName = Some("Csop"),
+          schemeType = Some("CSOP")
+        )
+
+        when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
+          .thenReturn(Future.successful(csopV7RequestObject))
+
+        val expectedLogMessage =
+          "[CsvFileUploadController][uploadFilePage] The following files were selected to be uploaded: " +
+            "CSOP_OptionsGranted_V7.csv, CSOP_OptionsRCL_V7.csv, CSOP_OptionsExercised_V7.csv"
+
+        when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
+          .thenReturn(Future.successful(UpscanCsvFilesList(upscanCsopIds)))
+
+        withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
+          await(csvFileUploadController.uploadFilePage()(testFakeRequest))
+          assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
+        }
+
+        verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
+          meq(
+            List(
+              "CSOP_OptionsGranted_V7.csv",
+              "CSOP_OptionsRCL_V7.csv",
+              "CSOP_OptionsExercised_V7.csv"
+            )
+          )
+        )(using any[HeaderCarrier])
+
+      }
+
+      "log the selected csv files for CSOP V6" in {
+        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
+        when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
+
+        val csopV6RequestObject = ersRequestObject.copy(
+          taxYear = Some("2021/22"),
+          schemeName = Some("Csop"),
+          schemeType = Some("CSOP")
+        )
+
+        when(mockSessionService.fetch[RequestObject](refEq(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any()))
+          .thenReturn(Future.successful(csopV6RequestObject))
+
+        val expectedLogMessage =
+          "[CsvFileUploadController][uploadFilePage] The following files were selected to be uploaded: " +
+            "CSOP_OptionsGranted_V6.csv, CSOP_OptionsRCL_V6.csv, CSOP_OptionsExercised_V6.csv"
+
+        when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
+          .thenReturn(Future.successful(UpscanCsvFilesList(upscanCsopIds)))
+
+        withCaptureOfLoggingFrom(csvFileUploadControllerLogger) { captureEvents =>
+          await(csvFileUploadController.uploadFilePage()(testFakeRequest))
+          assert(captureEvents.exists(_.getMessage.contains(expectedLogMessage)))
+        }
+
+        verify(mockAuditEvents, times(1)).auditSelectedCsvRadioButtons(
+          meq(
+            List(
+              "CSOP_OptionsGranted_V6.csv",
+              "CSOP_OptionsRCL_V6.csv",
+              "CSOP_OptionsExercised_V6.csv"
+            )
+          )
+        )(using any[HeaderCarrier])
+
+      }
 
     }
   }
