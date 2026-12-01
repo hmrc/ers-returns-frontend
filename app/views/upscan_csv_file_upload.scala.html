@@ -32,7 +32,7 @@
     requestObject: RequestObject,
     upscanInitiateResponse: UpscanInitiateResponse,
     fileId: String,
-    useCsopV5Templates: Boolean
+    useCsopV5V7Templates: Boolean
 )(implicit request: RequestHeader, messages: Messages, ersUtil: ERSUtil, appConfig: ApplicationConfig)
 
 @schemeId = @{requestObject.getSchemeId}
@@ -73,7 +73,7 @@
         schemeId = schemeId,
         schemeName = schemeName,
         fileId = fileId,
-        useCsopV5Templates = useCsopV5Templates
+        useCsopV5V7Templates = useCsopV5V7Templates
     )
 
 }

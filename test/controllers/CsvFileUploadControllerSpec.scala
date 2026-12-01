@@ -262,7 +262,7 @@ class CsvFileUploadControllerSpec
           UpscanIds(UploadId("123"), "file0", NotStarted),
           UpscanIds(UploadId("456"), "file1", NotStarted)
         )
-        val expectedLogMessage = "[CsvFileUploadController][uploadFilePage] The following files were selected to be " +
+        val expectedLogMessage            = "[CsvFileUploadController][uploadFilePage] The following files were selected to be " +
           "uploaded: SIP_Awards_V7.csv, SIP_Out_V7.csv"
 
         when(mockSessionService.fetch[UpscanCsvFilesList](meq("csv-files-upload"))(using any(), any()))
@@ -297,7 +297,7 @@ class CsvFileUploadControllerSpec
           UpscanIds(UploadId("456"), "file1", NotStarted),
           UpscanIds(UploadId("789"), "file2", NotStarted)
         )
-        val expectedLogMessage =
+        val expectedLogMessage            =
           "[CsvFileUploadController][uploadFilePage] The following files were selected to be uploaded: " +
             "SAYE_Granted_V7.csv, SAYE_RCL_V7.csv, SAYE_Exercised_V7.csv"
 
@@ -341,7 +341,7 @@ class CsvFileUploadControllerSpec
           UpscanIds(UploadId("000"), "file3", NotStarted),
           UpscanIds(UploadId("745"), "file4", NotStarted)
         )
-        val expectedLogMessage =
+        val expectedLogMessage            =
           "[CsvFileUploadController][uploadFilePage] The following files were selected to be uploaded: " +
             "EMI40_Adjustments_V7.csv, EMI40_Replaced_V7.csv, EMI40_RLC_V7.csv, EMI40_NonTaxable_V7.csv, EMI40_Taxable_V7.csv"
 
