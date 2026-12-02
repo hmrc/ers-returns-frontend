@@ -214,7 +214,7 @@ class FileUploadController @Inject() (
   private def handleIncorrectErsTemplate(response: HttpResponse, schemeInfo: SchemeInfo)(using
     request: RequestWithOptionalAuthContext[AnyContent]
   ): Result =
-    println("response"+response.body)
+    println("response" + response.body)
     Try(response.json.as[SchemeMismatchError]).toOption match {
       case Some(schemeMismatchError) =>
         logger.warn(
@@ -239,7 +239,8 @@ class FileUploadController @Inject() (
       case None if response.body.contains("Incorrect ERS Template - Sheet Name isn't as expected") =>
         logger.warn(
           s"[FileUploadController][handleIncorrectErsTemplate] Validation is not successful for schemeRef: " +
-            s"${schemeInfo.schemeRef}, timestamp: ${System.currentTimeMillis()} due to Incorrect ERS Template - Sheet Name isn't as expected")
+            s"${schemeInfo.schemeRef}, timestamp: ${System.currentTimeMillis()} due to Incorrect ERS Template - Sheet Name isn't as expected"
+        )
 
         Redirect(routes.FileUploadController.inCorrectERSTemplate())
 
@@ -263,10 +264,13 @@ class FileUploadController @Inject() (
   }
 
   def inCorrectERSTemplate(): Action[AnyContent] = authAction.async { implicit request =>
-    logger.info("[FileUploadController][inCorrectERSTemplate] Incorrect ERS Template - Sheet Name isn't as expected " + (System.currentTimeMillis() / 1000))
+    logger.info(
+      "[FileUploadController][inCorrectERSTemplate] Incorrect ERS Template - Sheet Name isn't as expected, timestamp: " + (System
+        .currentTimeMillis() / 1000)
+    )
     (for {
       requestObject <- sessionService.fetch[RequestObject](ersUtil.ERS_REQUEST_OBJECT)
-      fileType <- sessionService.fetch[CheckFileType](ersUtil.FILE_TYPE_CACHE)
+      fileType      <- sessionService.fetch[CheckFileType](ersUtil.FILE_TYPE_CACHE)
     } yield Ok(fileUploadErrorsIncorrectTemplateView(requestObject, fileType.checkFileType.getOrElse("")))) recover {
       case e: Throwable =>
         logger.error(
