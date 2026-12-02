@@ -214,7 +214,6 @@ class FileUploadController @Inject() (
   private def handleIncorrectErsTemplate(response: HttpResponse, schemeInfo: SchemeInfo)(using
     request: RequestWithOptionalAuthContext[AnyContent]
   ): Result =
-    println("response" + response.body)
     Try(response.json.as[SchemeMismatchError]).toOption match {
       case Some(schemeMismatchError) =>
         logger.warn(
