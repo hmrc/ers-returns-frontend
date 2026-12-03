@@ -503,6 +503,8 @@ file_upload_errors.scheme_mismatch.you_can = Gallwch wneud y canlynol:
 file_upload_errors.scheme_mismatch.retry_link = rhoi cynnig arall arni, gan ddefnyddio ffeil ar gyfer {0}
 file_upload_errors.scheme_mismatch.view_other_link = bwrw golwg dros eich cynlluniau a’ch trefniadau
 file_upload_errors.scheme_mismatch.view_other_link_text = er mwyn dewis cynllun gwahanol
+file_upload_errors_incorrect_template.para = Nid hon yw’r ffeil gywir.
+file_upload_errors_incorrect_template.para_1 = <a class="govuk-link" href="https://www.gov.uk/government/collections/employment-related-securities">Gwiriwch y dogfennau arweiniad ar Warantau Ar Sail Cyflogaeth (ERS)</a> i wneud yn siŵr bod gennych y fersiwn gywir o’r templed. Os ydych yn creu eich ffeiliau eich hun, gallwch wirio’r nodiadau arweiniad technegol.
 
 ers_upload_successful.page_title = Uwchlwytho llwyddiannus
 csv_file_upload.upload_your_file_heading = Uwchlwytho’ch ffeil CSV

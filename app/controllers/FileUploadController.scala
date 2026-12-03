@@ -43,6 +43,7 @@ class FileUploadController @Inject() (
   globalErrorView: views.html.global_error,
   fileUploadErrorsView: views.html.file_upload_errors,
   fileUploadErrorsOdsView: views.html.file_upload_errors_ods,
+  fileUploadErrorsIncorrectTemplateView: views.html.file_upload_errors_incorrect_template,
   fileSizeLimitErrorView: views.html.file_size_limit_error,
   templateFailureView: views.html.template_version_problem,
   upscanOdsFileUploadView: views.html.upscan_ods_file_upload,
@@ -213,7 +214,6 @@ class FileUploadController @Inject() (
   private def handleIncorrectErsTemplate(response: HttpResponse, schemeInfo: SchemeInfo)(using
     request: RequestWithOptionalAuthContext[AnyContent]
   ): Result =
-
     Try(response.json.as[SchemeMismatchError]).toOption match {
       case Some(schemeMismatchError) =>
         logger.warn(
@@ -235,6 +235,14 @@ class FileUploadController @Inject() (
 
         Redirect(routes.FileUploadController.templateFailure())
 
+      case None if response.body.contains("Incorrect ERS Template - Sheet Name isn't as expected") =>
+        logger.warn(
+          s"[FileUploadController][handleIncorrectErsTemplate] Validation is not successful for schemeRef: " +
+            s"${schemeInfo.schemeRef}, timestamp: ${System.currentTimeMillis()} due to Incorrect ERS Template - Sheet Name isn't as expected"
+        )
+
+        Redirect(routes.FileUploadController.inCorrectERSTemplate())
+
       case None =>
         Redirect(routes.FileUploadController.validationFailure())
     }
@@ -248,6 +256,24 @@ class FileUploadController @Inject() (
       case e: Throwable =>
         logger.error(
           s"[FileUploadController][validationFailure] failed with Exception ${e.getMessage}, timestamp: ${System.currentTimeMillis()}.",
+          e
+        )
+        getGlobalErrorPage
+    }
+  }
+
+  def inCorrectERSTemplate(): Action[AnyContent] = authAction.async { implicit request =>
+    logger.info(
+      "[FileUploadController][inCorrectERSTemplate] Incorrect ERS Template - Sheet Name isn't as expected, timestamp: " + (System
+        .currentTimeMillis() / 1000)
+    )
+    (for {
+      requestObject <- sessionService.fetch[RequestObject](ersUtil.ERS_REQUEST_OBJECT)
+      fileType      <- sessionService.fetch[CheckFileType](ersUtil.FILE_TYPE_CACHE)
+    } yield Ok(fileUploadErrorsIncorrectTemplateView(requestObject, fileType.checkFileType.getOrElse("")))) recover {
+      case e: Throwable =>
+        logger.error(
+          s"[FileUploadController][inCorrectERSTemplate] failed with Exception ${e.getMessage}, timestamp: ${System.currentTimeMillis()}.",
           e
         )
         getGlobalErrorPage
