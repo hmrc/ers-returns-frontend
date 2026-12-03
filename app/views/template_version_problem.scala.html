@@ -34,9 +34,9 @@
 		text = messages("file_upload_errors.problem.heading")
 	))
 
-	<p class="govuk-body">@messages("file_upload_errors.inset.csop.text")</p>
+	<p id="csopInsertTextFirstPoint" class="govuk-body">@messages("file_upload_errors.inset.csop.text")</p>
 
-	<p class="govuk-body">
+	<p id="csopInsertTextSecondPoint" class="govuk-body">
 		@if(csopV5required) {
 			@messages("file_upload_errors.problem.message.v5", taxYear)
 		} else {
