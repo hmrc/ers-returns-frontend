@@ -577,6 +577,8 @@ file_upload_errors.link =  to help correct the errors
 file_upload_errors.bullet1 =  use the file checking service
 file_upload_errors.bullet2 =  try again with a different file
 ers.error.unauthorise = You’re not authorised to view this page
+file_upload_errors_incorrect_template.para = The file you uploaded is not the right file.
+file_upload_errors_incorrect_template.para_1 = <a class="govuk-link" href="https://www.gov.uk/government/collections/employment-related-securities">Check the Employment Related Securities (ERS) guidance documents</a> to make sure that you have the right version of the templates. If you are creating your own files you can check the technical guidance notes.
 file_upload_errors.inset.csop.text = The file must use the correct version of the ODS template for the tax year.
 file_upload_errors.inset.csop.link.text = Get end of year return templates for Company Share Option Plan schemes
 file_upload_errors.problem.title = There is a problem

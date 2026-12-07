@@ -6,6 +6,8 @@ GET         /assets/*file                               	    controllers.Assets.
 
 GET         /upload-ods-file                                 controllers.FileUploadController.uploadFilePage()
 GET         /errors-have-been-found-ods                     controllers.FileUploadController.validationFailure()
+GET         /incorrect-ers-template-ods-file                controllers.FileUploadController.incorrectERSTemplate()
+
 GET         /problem-with-file-upload                        controllers.FileUploadController.odsSchemeMismatchFailure()
 GET         /file-upload/failure                             controllers.FileUploadController.failure()
 GET         /there-is-a-problem                             controllers.FileUploadController.templateFailure()

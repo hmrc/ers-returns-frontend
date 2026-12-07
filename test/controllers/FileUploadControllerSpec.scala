@@ -100,6 +100,9 @@ class FileUploadControllerSpec
   val fileUploadProblemView: file_upload_problem      = app.injector.instanceOf[file_upload_problem]
   val invalidMimeError: views.html.invalid_mime_error = app.injector.instanceOf[invalid_mime_error]
 
+  val fileUploadErrorsIncorrectTemplateView: views.html.file_upload_errors_incorrect_template =
+    app.injector.instanceOf[file_upload_errors_incorrect_template]
+
   given materializer: Materializer = app.materializer
 
   object TestFileUploadController
@@ -111,6 +114,7 @@ class FileUploadControllerSpec
         globalErrorView,
         fileUploadErrorsView,
         fileUploadErrorsOdsView,
+        fileUploadErrorsIncorrectTemplateView,
         fileSizeLimitErrorView,
         templateFailureView,
         upscanOdsFileUploadView,
@@ -134,6 +138,11 @@ class FileUploadControllerSpec
     handler: Future[Result] => Any
   ): Unit =
     handler(TestFileUploadController.templateFailure().apply(request))
+
+  def incorrectERSTemplate(request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest())(
+    handler: Future[Result] => Any
+  ): Unit =
+    handler(TestFileUploadController.incorrectERSTemplate().apply(request))
 
   def checkGlobalErrorPage(result: Future[Result]): Assertion = {
     status(result)        mustBe INTERNAL_SERVER_ERROR
@@ -411,6 +420,53 @@ class FileUploadControllerSpec
         val result = TestFileUploadController.validationResults()(testFakeRequest)
         status(result)           mustBe SEE_OTHER
         redirectLocation(result) mustBe Some(routes.FileUploadController.templateFailure().url)
+      }
+    }
+
+    "redirect the user to FileUploadController.incorrectERSTemplate()" when {
+      "Ers Meta Data is returned, callback record is uploaded successfully, remove presubmission data returns OK, validate file data returns BAD_REQUEST, where a Incorrect ERS Template error occurs" in {
+        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
+        when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
+
+        val emiRequestObject: RequestObject = RequestObject(
+          testOptString,
+          Some("2023/24"),
+          testOptString,
+          Some("EMI"),
+          Some("EMI"),
+          testOptString,
+          testOptString,
+          testOptString,
+          testOptString
+        )
+        val schemeInfo: SchemeInfo          = SchemeInfo(
+          testOptString.get,
+          Instant.now,
+          testOptString.get,
+          "2024/25",
+          testOptString.get,
+          "EMI"
+        )
+        val validErsMetaData: ErsMetaData   =
+          ErsMetaData(schemeInfo, "ipRef", Some("aoRef"), "empRef", Some("agentRef"), Some("sapNumber"))
+
+        when(mockSessionService.fetch[RequestObject](anyString())(using any(), any()))
+          .thenReturn(Future.successful(emiRequestObject))
+        when(mockErsConnector.getCallbackRecord(using any(), any))
+          .thenReturn(Future.successful(Some(uploadedSuccessfully)))
+        when(mockErsConnector.removePresubmissionData(any())(using any(), any()))
+          .thenReturn(Future.successful(HttpResponse(OK, "")))
+        when(mockSessionService.fetch[ErsMetaData](any())(using any(), any()))
+          .thenReturn(Future.successful(validErsMetaData))
+        when(mockErsConnector.validateFileData(meq(uploadedSuccessfully), any[SchemeInfo])(using any(), any()))
+          .thenReturn(
+            Future.successful(HttpResponse(BAD_REQUEST, "Incorrect ERS Template - Sheet Name isn't as expected"))
+          )
+
+        setAuthMocks()
+        val result = TestFileUploadController.validationResults()(testFakeRequest)
+        status(result)           mustBe SEE_OTHER
+        redirectLocation(result) mustBe Some(routes.FileUploadController.incorrectERSTemplate().url)
       }
     }
 
