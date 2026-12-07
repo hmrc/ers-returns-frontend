@@ -269,13 +269,14 @@ class FileUploadController @Inject() (
     )
     (for {
       requestObject <- sessionService.fetch[RequestObject](ersUtil.ERS_REQUEST_OBJECT)
-    } yield Ok(fileUploadErrorsIncorrectTemplateView(requestObject))) recover { case e: Throwable =>
-      logger.error(
-        s"[FileUploadController][incorrectERSTemplate] failed with Exception ${e.getMessage}, timestamp: ${System.currentTimeMillis()}.",
-        e
-      )
-      getGlobalErrorPage
-    }
+    } yield Ok(fileUploadErrorsIncorrectTemplateView(requestObject)))
+      .recover { case e: Throwable =>
+        logger.error(
+          s"[FileUploadController][incorrectERSTemplate] failed with Exception ${e.getMessage}, timestamp: ${System.currentTimeMillis()}.",
+          e
+        )
+        getGlobalErrorPage
+      }
   }
 
   def odsSchemeMismatchFailure(): Action[AnyContent] = authAction.async { implicit request =>
