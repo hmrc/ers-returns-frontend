@@ -24,7 +24,7 @@
 		hmrcPageHeading: HmrcPageHeading
 )
 
-@(requestObject: RequestObject, fileType: String)(implicit request: RequestHeader, messages: Messages, appConfig: ApplicationConfig)
+@(requestObject: RequestObject)(implicit request: RequestHeader, messages: Messages, appConfig: ApplicationConfig)
 
 @govuk_wrapper(title = messages("file_upload_errors.title") + " " + messages("ers.title.postfix")) {
 

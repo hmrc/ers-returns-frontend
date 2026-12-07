@@ -139,10 +139,10 @@ class FileUploadControllerSpec
   ): Unit =
     handler(TestFileUploadController.templateFailure().apply(request))
 
-  def inCorrectERSTemplate(request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest())(
+  def incorrectERSTemplate(request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest())(
     handler: Future[Result] => Any
   ): Unit =
-    handler(TestFileUploadController.inCorrectERSTemplate().apply(request))
+    handler(TestFileUploadController.incorrectERSTemplate().apply(request))
 
   def checkGlobalErrorPage(result: Future[Result]): Assertion = {
     status(result)        mustBe INTERNAL_SERVER_ERROR
@@ -423,7 +423,7 @@ class FileUploadControllerSpec
       }
     }
 
-    "redirect the user to FileUploadController.inCorrectERSTemplate()" when {
+    "redirect the user to FileUploadController.incorrectERSTemplate()" when {
       "Ers Meta Data is returned, callback record is uploaded successfully, remove presubmission data returns OK, validate file data returns BAD_REQUEST, where a Incorrect ERS Template error occurs" in {
         when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
         when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
@@ -466,7 +466,7 @@ class FileUploadControllerSpec
         setAuthMocks()
         val result = TestFileUploadController.validationResults()(testFakeRequest)
         status(result)           mustBe SEE_OTHER
-        redirectLocation(result) mustBe Some(routes.FileUploadController.inCorrectERSTemplate().url)
+        redirectLocation(result) mustBe Some(routes.FileUploadController.incorrectERSTemplate().url)
       }
     }
 

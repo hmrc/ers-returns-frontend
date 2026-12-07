@@ -40,7 +40,7 @@ class FileUploadErrorsIncorrectTemplateViewSpec extends ViewSpecBase with FileUp
 
     "show expected elements when an incorrect version file is uploaded" in {
       val odsRequestObject = testRequestObject.copy(schemeType = Some("EMI"))
-      val doc              = asDocument(view(odsRequestObject, "ODS"))
+      val doc              = asDocument(view(odsRequestObject))
 
       hasExpectedContent(
         doc,
@@ -65,19 +65,17 @@ class FileUploadErrorsIncorrectTemplateViewSpec extends ViewSpecBase with FileUp
   ): Unit = {
     doc.getElementsByClass("govuk-body").get(1).text() mustBe firstParagraph
     doc.getElementsByClass("govuk-body").get(2).text() mustBe secondParagraph
-    doc
+    val bullets = doc
       .getElementsByClass("govuk-list govuk-list--bullet")
       .get(0)
       .getElementsByTag("li")
+    bullets
       .get(0)
-      .text()                                          mustBe firstBullet
-    doc
-      .getElementsByClass("govuk-list govuk-list--bullet")
-      .get(0)
-      .getElementsByTag("li")
+      .text()                                     mustBe firstBullet
+    bullets
       .get(1)
-      .text()                                          mustBe secondBullet
-    doc.getElementById("scheme-reference").text()      mustBe schemeRef
+      .text()                                     mustBe secondBullet
+    doc.getElementById("scheme-reference").text() mustBe schemeRef
   }
 
 }
