@@ -124,10 +124,12 @@ class ERSUtil @Inject() (val appConfig: ApplicationConfig)(using
   def getFileNameSuffix(
     isCsop: Boolean,
     useCsopV5OrV7Templates: Boolean
-  ): String =
+  ): String = {
+
+    val v6v7Enabled: Boolean = appConfig.useV6andV7SchemeEnabledFrom
     (
-      appConfig.useV6andV7Scheme,
-      appConfig.useV4andV5Scheme,
+      v6v7Enabled,
+      !v6v7Enabled,
       isCsop,
       useCsopV5OrV7Templates
     ) match {
@@ -136,5 +138,6 @@ class ERSUtil @Inject() (val appConfig: ApplicationConfig)(using
       case (_, true, true, true)  => ".file_name.v5"
       case _                      => ".file_name"
     }
+  }
 
 }

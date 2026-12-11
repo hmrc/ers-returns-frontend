@@ -19,7 +19,9 @@ package config
 import com.google.inject.Inject
 import play.api.i18n.Lang
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
+import utils.FeatureDate
 
+import java.time.LocalDate
 import javax.inject.Singleton
 import scala.concurrent.duration.*
 import scala.util.matching.Regex
@@ -88,9 +90,14 @@ class ApplicationConfig @Inject() (config: ServicesConfig) {
   lazy val notificationBannerPreAprilEnabled: Boolean =
     config.getBoolean("microservice.services.features.notification-banner.pre-april-enabled")
 
-  lazy val useV4andV5Scheme: Boolean = config.getConfBool("features.scheme-version.use-V4-and-V5", defBool = true)
+  protected def featureDate: FeatureDate = FeatureDate()
 
-  lazy val useV6andV7Scheme: Boolean = config.getConfBool("features.scheme-version.use-V6-and-V7", defBool = false)
+  private def isEnabledFrom(date: LocalDate): Boolean =
+    featureDate.isEnabledFrom(date)
+
+  def useV6andV7SchemeEnabledFrom: Boolean = isEnabledFrom(
+    LocalDate.parse(config.getString("microservice.services.features.dates.use-V6-and-V7-enabled-from"))
+  )
 
   val confirmationPageRateLimitTTLDuration: FiniteDuration =
     FiniteDuration(config.getInt("confirmation-page-get.maxTps"), "s")
