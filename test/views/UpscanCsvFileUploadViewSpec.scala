@@ -27,21 +27,25 @@ import play.api.Application
 import play.api.inject.guice.GuiceApplicationBuilder
 import org.scalatestplus.play.PlaySpec
 
+import java.time.{LocalDate, ZoneId}
+
 class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
 
-  case class UpscanCsvFileUploadViewSpecSetUp(useV4andV5: Boolean, useV6andV7: Boolean) {
+  case class UpscanCsvFileUploadViewSpecSetUp(useV6andV7: Boolean) {
+
+    val today: LocalDate       = LocalDate.now(ZoneId.of("Europe/London"))
+    val enabledFrom: LocalDate = if (useV6andV7) today.minusDays(1) else today.plusDays(1)
 
     val app: Application =
       new GuiceApplicationBuilder()
         .configure(
           Map(
-            "microservice.services.features.scheme-version.use-V4-and-V5" -> useV4andV5,
-            "microservice.services.features.scheme-version.use-V6-and-V7" -> useV6andV7
+            "microservice.services.features.dates.use-V6-and-V7-enabled-from" -> enabledFrom.toString
           )
         )
         .build()
 
-    val view = app.injector.instanceOf[upscan_csv_file_upload]
+    val view: upscan_csv_file_upload = app.injector.instanceOf[upscan_csv_file_upload]
 
     given ersUtil: ERSUtil = app.injector.instanceOf[ERSUtil]
 
@@ -62,7 +66,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         val expectedSchemeReference     = "CSOP - Company Share Option Plan scheme - XA1100000000000 - 2014 to 2015"
 
         "show expected elements for CSOP page when fileId is `file0` and useCsopV5V7Templates is false" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc =
@@ -75,7 +78,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file0` and useCsopV5V7Templates is true" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc =
@@ -88,7 +90,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file1` and useCsopV5V7Templates is false" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc =
@@ -104,7 +105,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file1` and useCsopV5V7Templates is true" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc =
@@ -120,7 +120,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file2` and useCsopV5V7Templates is false" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc =
@@ -136,7 +135,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file2` and useCsopV5V7Templates is true" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc =
@@ -159,7 +157,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         val expectedSchemeReference     = "CSOP - Company Share Option Plan scheme - XA1100000000000 - 2014 to 2015"
 
         "show expected elements for CSOP page when fileId is `file0` and useCsopV5V7Templates is false" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc =
@@ -172,7 +169,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file0` and useCsopV5V7Templates is true" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc =
@@ -185,7 +181,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file1` and useCsopV5V7Templates is false" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc =
@@ -201,7 +196,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file1` and useCsopV5V7Templates is true" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc =
@@ -217,7 +211,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file2` and useCsopV5V7Templates is false" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc =
@@ -233,7 +226,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for CSOP page when fileId is `file2` and useCsopV5V7Templates is true" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc =
@@ -259,7 +251,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
       "useV4andV5 is set to true and useV6andV7 is set to false" should {
 
         "show expected elements for EMI page when fileId is `file0`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file0", false))
@@ -271,7 +262,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for EMI page when fileId is `file1`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file1", false))
@@ -283,7 +273,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for EMI page when fileId is `file2`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file2", false))
@@ -298,7 +287,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for EMI page when fileId is `file3`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file3", false))
@@ -310,7 +298,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for EMI page when fileId is `file4`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file4", false))
@@ -325,7 +312,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
       "useV4andV5 is set to false and useV6andV7 is set to true" should {
 
         "show expected elements for EMI page when fileId is `file0`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file0", false))
@@ -337,7 +323,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for EMI page when fileId is `file1`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file1", false))
@@ -349,7 +334,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for EMI page when fileId is `file2`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file2", false))
@@ -364,7 +348,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for EMI page when fileId is `file3`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file3", false))
@@ -376,7 +359,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for EMI page when fileId is `file4`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file4", false))
@@ -398,7 +380,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
       "useV4andV5 is set to true and useV6andV7 is set to false" should {
 
         "show expected elements for SIP page when fileId is `file0`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file0", false))
@@ -410,7 +391,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for SIP page when fileId is `file1`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file1", false))
@@ -426,7 +406,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
       "useV4andV5 is set to false and useV6andV7 is set to true" should {
 
         "show expected elements for SIP page when fileId is `file0`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file0", false))
@@ -438,7 +417,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for SIP page when fileId is `file1`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file1", false))
@@ -461,7 +439,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
       "useV4andV5 is set to true and useV6andV7 is set to false" should {
 
         "show expected elements for SAYE page when fileId is `file0`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file0", false))
@@ -473,7 +450,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for SAYE page when fileId is `file1`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file1", false))
@@ -488,7 +464,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for SAYE page when fileId is `file2`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file2", false))
@@ -504,7 +479,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
       "useV4andV5 is set to false and useV6andV7 is set to true" should {
 
         "show expected elements for SAYE page when fileId is `file0`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file0", false))
@@ -516,7 +490,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for SAYE page when fileId is `file1`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file1", false))
@@ -531,7 +504,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for SAYE page when fileId is `file2`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = false,
           useV6andV7 = true
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file2", false))
@@ -553,7 +525,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
 
       "useV4andV5 is set to true and useV6andV7 is set to false" should {
         "show expected elements for Other page when fileId is `file0`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file0", false))
@@ -565,7 +536,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for Other page when fileId is `file1`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file1", false))
@@ -577,7 +547,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for Other page when fileId is `file2`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file2", false))
@@ -589,7 +558,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for Other page when fileId is `file3`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file3", false))
@@ -604,7 +572,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for Other page when fileId is `file4`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file4", false))
@@ -619,7 +586,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for Other page when fileId is `file5`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file5", false))
@@ -634,7 +600,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for Other page when fileId is `file6`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file6", false))
@@ -649,7 +614,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for Other page when fileId is `file7`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file7", false))
@@ -664,7 +628,6 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
         }
 
         "show expected elements for Other page when fileId is `file8`" in new UpscanCsvFileUploadViewSpecSetUp(
-          useV4andV5 = true,
           useV6andV7 = false
         ) {
           val doc = asDocument(view(requestObjectWithEmiScheme, upscanInitiateResponse, "file8", false))

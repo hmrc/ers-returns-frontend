@@ -125,16 +125,16 @@ class ERSUtil @Inject() (val appConfig: ApplicationConfig)(using
     isCsop: Boolean,
     useCsopV5OrV7Templates: Boolean
   ): String =
+
     (
-      appConfig.useV6andV7Scheme,
-      appConfig.useV4andV5Scheme,
+      appConfig.useV6andV7SchemeEnabledFrom,
       isCsop,
       useCsopV5OrV7Templates
     ) match {
-      case (true, _, true, false) => ".file_name.v6"
-      case (true, _, _, _)        => ".file_name.v7"
-      case (_, true, true, true)  => ".file_name.v5"
-      case _                      => ".file_name"
+      case (true, true, false) => ".file_name.v6"
+      case (true, _, _)        => ".file_name.v7"
+      case (false, true, true) => ".file_name.v5"
+      case _                   => ".file_name"
     }
 
 }

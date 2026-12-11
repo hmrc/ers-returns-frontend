@@ -425,8 +425,7 @@ class FileUploadControllerSpec
 
     "redirect the user to FileUploadController.incorrectERSTemplate()" when {
       "Ers Meta Data is returned, callback record is uploaded successfully, remove presubmission data returns OK, validate file data returns BAD_REQUEST, where a Incorrect ERS Template error occurs" in {
-        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
-        when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
+        when(mockAppConfig.useV6andV7SchemeEnabledFrom).thenReturn(true)
 
         val emiRequestObject: RequestObject = RequestObject(
           testOptString,
@@ -532,8 +531,8 @@ class FileUploadControllerSpec
       }
 
       "Ers Meta Data is returned, callback record is uploaded successfully, remove presubmission data returns OK, validate file data returns BAD_REQUEST, for CSOP with Incorrect ERS Template validation error when V6V7 enabled and V4'v5 disabled" in {
-        when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
-        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
+        when(mockAppConfig.useV6andV7SchemeEnabledFrom).thenReturn(true)
+
         when(mockSessionService.fetch[RequestObject](anyString())(using any(), any()))
           .thenReturn(Future.successful(ersRequestObject))
         when(mockErsConnector.getCallbackRecord(using any(), any))
