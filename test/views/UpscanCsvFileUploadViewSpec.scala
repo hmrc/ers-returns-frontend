@@ -33,10 +33,10 @@ class UpscanCsvFileUploadViewSpec extends ViewSpecBase with FileUploadFixtures {
 
   case class UpscanCsvFileUploadViewSpecSetUp(useV6andV7: Boolean) {
 
-    val today: LocalDate             = LocalDate.now(ZoneId.of("Europe/London"))
-    val enabledFrom: LocalDate       = if (useV6andV7) today.minusDays(1) else today.plusDays(1)
+    val today: LocalDate       = LocalDate.now(ZoneId.of("Europe/London"))
+    val enabledFrom: LocalDate = if (useV6andV7) today.minusDays(1) else today.plusDays(1)
 
-    val app: Application             =
+    val app: Application =
       new GuiceApplicationBuilder()
         .configure(
           Map(
