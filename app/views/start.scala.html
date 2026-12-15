@@ -31,7 +31,7 @@
 
 @govuk_wrapper(title = messages("ers_start.page_title")) {
 
-    @reference(requestObject.getPageTitle)
+    @reference(requestObject.getPageTitle(appConfig.useV6andV7Scheme))
 
     @if(appConfig.notificationBannerEnabled){
         <div class="govuk-notification-banner" role="region" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
@@ -50,7 +50,7 @@
     </div>
     }
     <h1 class="govuk-heading-l">
-        <span class="govuk-caption-l">@Html(ersUtil.getPageElement(schemeId, ersUtil.PAGE_START, "caption"))</span>
+        <span class="govuk-caption-l">@Html(ersUtil.getPageElement(schemeId, ersUtil.PAGE_START, "caption", "", appConfig.useV6andV7Scheme))</span>
         <span class="govuk-heading-xl">@Html(messages("ers_start.page_heading", requestObject.getSchemeNameForDisplay))</span>
     </h1>
 

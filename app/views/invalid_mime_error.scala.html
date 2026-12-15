@@ -28,7 +28,7 @@
 
 @govuk_wrapper(title = messages("ers.app_title")+ " " + messages("ers.title.postfix")) {
 
-@reference(requestObject.getPageTitle)
+@reference(requestObject.getPageTitle(appConfig.useV6andV7Scheme))
 
     @govukBackLink(BackLink(
         content = Text(messages("ers.back")),
