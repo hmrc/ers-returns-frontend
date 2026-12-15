@@ -36,7 +36,7 @@
 )(implicit request: RequestHeader, messages: Messages, ersUtil: ERSUtil, appConfig: ApplicationConfig)
 
 @schemeId = @{requestObject.getSchemeId}
-@schemeName = @{requestObject.getSchemeHeadingName}
+@schemeName = @{requestObject.getSchemeHeadingName(appConfig.useV6andV7Scheme)}
 
 @scripts = {
     <script src='@routes.Assets.versioned("/javascripts/file-upload.js")' @{CSPNonce.attr}></script>
@@ -50,7 +50,7 @@
 }
 
 @govuk_wrapper(title = pageTitle, Some(scripts)) {
-    @reference(requestObject.getPageTitle)
+    @reference(requestObject.getPageTitle(appConfig.useV6andV7Scheme))
 
     @govukBackLink(BackLink(
         content = Text(messages("ers.back")),
@@ -73,7 +73,8 @@
         schemeId = schemeId,
         schemeName = schemeName,
         fileId = fileId,
-        useCsopV5V7Templates = useCsopV5V7Templates
+        useCsopV5V7Templates = useCsopV5V7Templates,
+        useV6andV7 = appConfig.useV6andV7Scheme
     )
 
 }

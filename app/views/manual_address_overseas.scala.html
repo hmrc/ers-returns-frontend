@@ -48,7 +48,7 @@
 }
 
 @govuk_wrapper(title = messages("ers_manual_address_overseas.title"), Some(scripts)) {
-	@reference(requestObject.getPageTitle)
+	@reference(requestObject.getPageTitle(appConfig.useV6andV7Scheme))
 
 	@govukBackLink(
 		BackLink(
