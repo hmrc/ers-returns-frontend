@@ -196,7 +196,6 @@ class CsvFileUploadControllerSpec
     "uploadFilePage when useV4andV5Scheme is enabled" should {
 
       "log the selected V4 OTHER csv files" in {
-        when(mockAppConfig.useV4andV5Scheme).thenReturn(true)
         when(mockAppConfig.useV6andV7Scheme).thenReturn(false)
         val expectedLogMessage = "[CsvFileUploadController][uploadFilePage] The following files were selected to be " +
           "uploaded: Other_Grants_V4.csv, Other_Options_V4.csv, Other_Acquisition_V4.csv"
@@ -215,7 +214,6 @@ class CsvFileUploadControllerSpec
       }
 
       "log the selected csv files for CSOP V5" in {
-        when(mockAppConfig.useV4andV5Scheme).thenReturn(true)
         when(mockAppConfig.useV6andV7Scheme).thenReturn(false)
         val csopV5RequestObject = ersRequestObject.copy(
           taxYear = Some("2024/25"),
@@ -247,7 +245,6 @@ class CsvFileUploadControllerSpec
     "uploadFilePage when useV6andV7Scheme is enabled" should {
 
       "log the selected csv files for SIP V7" in {
-        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
         when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
         val sipV7RequestObject = ersRequestObject.copy(
           taxYear = Some("2024/25"),
@@ -280,7 +277,6 @@ class CsvFileUploadControllerSpec
       }
 
       "log the selected csv files for SAYE V7" in {
-        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
         when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
 
         val sayeV7RequestObject = ersRequestObject.copy(
@@ -322,7 +318,6 @@ class CsvFileUploadControllerSpec
       }
 
       "log the selected csv files for EMI V7" in {
-        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
         when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
 
         val emiV7RequestObject = ersRequestObject.copy(
@@ -368,7 +363,6 @@ class CsvFileUploadControllerSpec
       }
 
       "log the selected csv files for CSOP V7" in {
-        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
         when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
 
         val csopV7RequestObject = ersRequestObject.copy(
@@ -405,7 +399,6 @@ class CsvFileUploadControllerSpec
       }
 
       "log the selected csv files for CSOP V6" in {
-        when(mockAppConfig.useV4andV5Scheme).thenReturn(false)
         when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
 
         val csopV6RequestObject = ersRequestObject.copy(
