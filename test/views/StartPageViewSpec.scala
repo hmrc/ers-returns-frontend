@@ -32,11 +32,12 @@ import scala.jdk.CollectionConverters.*
 class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
 
   case class StartPageViewSpecSetup(useV6AndV7: Boolean = false) {
+
     given app: Application = new GuiceApplicationBuilder()
       .configure(
-        "microservice.services.features.notification-banner.enabled" -> true,
+        "microservice.services.features.notification-banner.enabled"           -> true,
         "microservice.services.features.notification-banner.pre-april-enabled" -> true,
-        "microservice.services.features.scheme-version.use-V6-and-V7" -> useV6AndV7
+        "microservice.services.features.scheme-version.use-V6-and-V7"          -> useV6AndV7
       )
       .build()
 
@@ -228,7 +229,7 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
       )
 
       val requestObject = testRequestObject.copy(schemeType = Some("OTHER"))
-      val doc = asDocument(view(requestObject))
+      val doc           = asDocument(view(requestObject))
 
       hasExpectedContent(
         doc,

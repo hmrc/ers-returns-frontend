@@ -1181,7 +1181,7 @@ class CsvFileUploadControllerSpec
         mockSessionService.fetch[RequestObject](eqTo(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any())
       ) thenReturn Future.successful(testRequestObject)
       when(
-        mockErsUtil.getPageElement(any(), any(), any(), any())(using any())
+        mockErsUtil.getPageElement(any(), any(), any(), any(), any())(using any())
       ) thenReturn "CSOP_OptionsGranted_V4.csv"
       when(
         mockErsConnector.validateCsvFileData(any[List[UploadedSuccessfully]](), any[SchemeInfo]())(using any(), any())
@@ -1225,7 +1225,7 @@ class CsvFileUploadControllerSpec
         mockSessionService.fetch[RequestObject](eqTo(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any())
       ) thenReturn Future.successful(testRequestObject)
       when(
-        mockErsUtil.getPageElement(any(), any(), any(), any())(using any())
+        mockErsUtil.getPageElement(any(), any(), any(), any(), any())(using any())
       ) thenReturn "CSOP_OptionsGranted_V7.csv"
       when(
         mockErsConnector.validateCsvFileData(any[List[UploadedSuccessfully]](), any[SchemeInfo]())(using any(), any())
@@ -1269,7 +1269,7 @@ class CsvFileUploadControllerSpec
       ) thenReturn Future.successful(testRequestObject)
 
       when(
-        mockErsUtil.getPageElement(any(), any(), any(), any())(using any())
+        mockErsUtil.getPageElement(any(), any(), any(), any(), any())(using any())
       ) thenReturn "CSOP_OptionsGranted_V4.csv"
 
       when(
@@ -1307,7 +1307,7 @@ class CsvFileUploadControllerSpec
       when(mockSchemeInfo.schemeId).thenReturn("csop")
 
       val testRequestObject: RequestObject = mock[RequestObject]
-      when(testRequestObject.getPageTitle)
+      when(testRequestObject.getPageTitle(any())(using any()))
         .thenReturn("CSOP - Company Share Option Plan scheme - XA1100000000000 - 2014 to 2015")
       when(
         mockSessionService.fetch[UpscanCsvFilesList](eqTo(mockErsUtil.CSV_FILES_UPLOAD))(using any(), any())
@@ -1319,7 +1319,7 @@ class CsvFileUploadControllerSpec
         mockSessionService.fetch[RequestObject](eqTo(mockErsUtil.ERS_REQUEST_OBJECT))(using any(), any())
       ) thenReturn Future.successful(testRequestObject)
       when(
-        mockErsUtil.getPageElement(any(), any(), any(), any())(using any())
+        mockErsUtil.getPageElement(any(), any(), any(), any(), any())(using any())
       ) thenReturn "CSOP_OptionsGranted_V4.csv"
 
       val authRequest = buildRequestWithAuth(Fixtures.buildFakeRequestWithSessionIdCSOP("GET"))
@@ -1382,7 +1382,7 @@ class CsvFileUploadControllerSpec
       when(testRequestObject.taxYear).thenReturn(Some("2014/15"))
       when(testRequestObject.schemeType).thenReturn(Some("CSOP"))
 
-      when(testRequestObject.getPageTitle)
+      when(testRequestObject.getPageTitle(any())(using any()))
         .thenReturn("CSOP - Company Share Option Plan scheme - XA1100000000000 - 2014 to 2015")
 
       when(
@@ -1394,19 +1394,19 @@ class CsvFileUploadControllerSpec
       ) thenReturn Future.successful(testRequestObject)
 
       when(
-        mockErsUtil.getPageElement(any(), any(), eqTo("file0.file_name"), any())(using any())
+        mockErsUtil.getPageElement(any(), any(), eqTo("file0.file_name"), any(), any())(using any())
       ) thenReturn "CSOP_OptionsGranted_V4.csv"
 
       when(
-        mockErsUtil.getPageElement(any(), any(), eqTo("file0.description"), any())(using any())
+        mockErsUtil.getPageElement(any(), any(), eqTo("file0.description"), any(), any())(using any())
       ) thenReturn "Options granted"
 
       when(
-        mockErsUtil.getPageElement(any(), any(), eqTo("file1.file_name"), any())(using any())
+        mockErsUtil.getPageElement(any(), any(), eqTo("file1.file_name"), any(), any())(using any())
       ) thenReturn "CSOP_OptionsRCL_V4.csv"
 
       when(
-        mockErsUtil.getPageElement(any(), any(), eqTo("file1.description"), any())(using any())
+        mockErsUtil.getPageElement(any(), any(), eqTo("file1.description"), any(), any())(using any())
       ) thenReturn "Options released"
 
       when(mockErsUtil.getFileNameSuffix(any(), any())) thenReturn ".file_name"
