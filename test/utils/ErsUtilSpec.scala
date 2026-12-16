@@ -276,7 +276,7 @@ class ErsUtilSpec
   "getFileNameSuffix" should {
 
     "return file_name.v6 when V6V7 is enabled, V4V5 is disabled & scheme is CSOP for tax year before 2023" in {
-      when(mockAppConfig.useV6andV7SchemeEnabledFrom).thenReturn(true)
+      when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
 
       val result = ersUtil.getFileNameSuffix(
         isCsop = true,
@@ -287,7 +287,7 @@ class ErsUtilSpec
     }
 
     "return file_name.v7 when V6V7 is enabled, V4V5 is disabled & scheme is CSOP for tax year >= 2023" in {
-      when(mockAppConfig.useV6andV7SchemeEnabledFrom).thenReturn(true)
+      when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
 
       val result = ersUtil.getFileNameSuffix(
         isCsop = true,
@@ -298,7 +298,7 @@ class ErsUtilSpec
     }
 
     "return file_name.v7 when V6V7 is enabled, V4V5 is disabled & for schemes other than CSOP" in {
-      when(mockAppConfig.useV6andV7SchemeEnabledFrom).thenReturn(true)
+      when(mockAppConfig.useV6andV7Scheme).thenReturn(true)
 
       val result = ersUtil.getFileNameSuffix(
         isCsop = false,
@@ -309,7 +309,7 @@ class ErsUtilSpec
     }
 
     "return file_name.v5 when V6V7 is disabled, V4V5 is enabled & scheme is CSOP for tax year >= 2023" in {
-      when(mockAppConfig.useV6andV7SchemeEnabledFrom).thenReturn(false)
+      when(mockAppConfig.useV6andV7Scheme).thenReturn(false)
 
       val result = ersUtil.getFileNameSuffix(
         isCsop = true,
@@ -320,7 +320,7 @@ class ErsUtilSpec
     }
 
     "return file_name when V4V5 is enabled, V6V7 is disabled & scheme is CSOP for tax year before 2023" in {
-      when(mockAppConfig.useV6andV7SchemeEnabledFrom).thenReturn(false)
+      when(mockAppConfig.useV6andV7Scheme).thenReturn(false)
 
       val result = ersUtil.getFileNameSuffix(
         isCsop = true,
@@ -331,7 +331,7 @@ class ErsUtilSpec
     }
 
     "return file_name when V4V5 is enabled, V6V7 is disabled and for schemes other than CSOP" in {
-      when(mockAppConfig.useV6andV7SchemeEnabledFrom).thenReturn(false)
+      when(mockAppConfig.useV6andV7Scheme).thenReturn(false)
 
       val result = ersUtil.getFileNameSuffix(
         isCsop = false,

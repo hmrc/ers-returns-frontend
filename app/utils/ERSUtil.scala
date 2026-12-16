@@ -127,7 +127,7 @@ class ERSUtil @Inject() (val appConfig: ApplicationConfig)(using
   ): String =
 
     (
-      appConfig.useV6andV7SchemeEnabledFrom,
+      appConfig.useV6andV7Scheme,
       isCsop,
       useCsopV5OrV7Templates
     ) match {
