@@ -32,9 +32,7 @@ class ApplicationConfigSpec extends AnyWordSpecLike with GuiceOneAppPerSuite {
 
   private val appConfig: ApplicationConfig = app.injector.instanceOf[ApplicationConfig]
   val baseConfig: Configuration            = app.injector.instanceOf[Configuration]
-
-  val servicesConfig: ServicesConfig = mock[ServicesConfig]
-  private val zone                   = ZoneId.of("Europe/London")
+  private val zone                         = ZoneId.of("Europe/London")
 
   val clock: Clock = mock[Clock]
   when(clock.getZone).thenReturn(zone)
@@ -81,8 +79,6 @@ class ApplicationConfigSpec extends AnyWordSpecLike with GuiceOneAppPerSuite {
       }
 
       "be enabled within the configured date range" in {
-        when(servicesConfig.getString("features.dates.use-V6-and-V7-enabled-from"))
-          .thenReturn("2027-02-01")
 
         // before start date
         when(clock.instant()).thenReturn(LocalDate.parse("2027-01-31").atStartOfDay(zone).toInstant)
