@@ -61,7 +61,7 @@ class ErsReceiptPdfBuilderServiceSpec
 
   given mat: Materializer             = app.materializer
   given ersUtil: ERSUtil              = mockErsUtil
-  val testErsReceiptPdfBuilderService = new ErsReceiptPdfBuilderService(mockCountryCodes)
+  val testErsReceiptPdfBuilderService = new ErsReceiptPdfBuilderService(mockCountryCodes, mockAppConfig)
 
   val testCases: TableFor3[String, String, String] = Table(
     ("language", "inputDate", "expectedOutputDate"),

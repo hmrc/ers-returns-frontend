@@ -19,6 +19,7 @@ package services.pdf
 import com.openhtmltopdf.pdfboxout.PdfRendererBuilder
 import com.openhtmltopdf.svgsupport.BatikSVGDrawer
 import com.openhtmltopdf.util.XRLog
+import config.ApplicationConfig
 import models.ErsSummary
 import org.apache.commons.io.IOUtils
 import play.api.Logging
@@ -30,8 +31,9 @@ import javax.inject.{Inject, Singleton}
 import scala.io.Source
 
 @Singleton
-class ErsReceiptPdfBuilderService @Inject() (val countryCodes: CountryCodes)(using val ERSUtil: ERSUtil)
-    extends PdfDecoratorControllerFactory with Logging {
+class ErsReceiptPdfBuilderService @Inject() (val countryCodes: CountryCodes, appConfig: ApplicationConfig)(using
+  val ERSUtil: ERSUtil
+) extends PdfDecoratorControllerFactory with Logging {
 
   XRLog.listRegisteredLoggers.forEach((logger: String) => XRLog.setLevel(logger, java.util.logging.Level.WARNING))
 
@@ -74,7 +76,7 @@ class ErsReceiptPdfBuilderService @Inject() (val countryCodes: CountryCodes)(usi
        |
        |<p style="padding-bottom: 1em; font-size: 14pt;">${messages(
           "ers.pdf.confirmation.submitted",
-          ContentUtil.getSchemeAbbreviation(ersSummary.metaData.schemeInfo.schemeType)
+          ContentUtil.getSchemeAbbreviation(ersSummary.metaData.schemeInfo.schemeType, appConfig.useV6andV7Scheme)
         )}</p>
        |<div style="display: block;">
        |

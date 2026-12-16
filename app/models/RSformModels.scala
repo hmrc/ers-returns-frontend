@@ -266,14 +266,12 @@ case class RequestObject(
   def getSchemeNameCaptionForDisplay(using messages: Messages): String =
     if (schemeName.isDefined) messages(s"ers.${getSchemeType.toLowerCase}.caption") else ""
 
-  def getSchemeHeadingName(useV6andV7: Boolean = false)(using messages: Messages): String = {
+  def getSchemeHeadingName(useV6andV7: Boolean = false)(using messages: Messages): String =
     if (useV6andV7 && nonTassAliases.contains(getSchemeType.toUpperCase)) {
       messages(s"ers.schemeDisplay.NONTASS")
-    }
-    else {
+    } else {
       schemeType.map(schemeName => messages(s"ers.schemeDisplay.${schemeName.toUpperCase}")).getOrElse("")
     }
-  }
 
   def getEmpRef: String = empRef.getOrElse("")
 
@@ -293,13 +291,13 @@ case class RequestObject(
 
   def getSchemeId: String =
     getSchemeType.toUpperCase match {
-      case "CSOP"  => "1"
-      case "EMI"   => "2"
-      case "SAYE"  => "4"
-      case "SIP"   => "5"
-      case "OTHER" => "3"
+      case "CSOP"    => "1"
+      case "EMI"     => "2"
+      case "SAYE"    => "4"
+      case "SIP"     => "5"
+      case "OTHER"   => "3"
       case "NONTASS" => "3"
-      case _       => ""
+      case _         => ""
     }
 
   private def getNVPair(paramName: String, value: Option[String]): String =
