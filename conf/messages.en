@@ -40,7 +40,7 @@ ers.scheme.EMI = EMI
 ers.scheme.SIP = SIP
 ers.scheme.SAYE = SAYE
 ers.scheme.OTHER = OTHER
-ers.scheme.NONTASS = Non-TASS
+ers.scheme.NON-TASS = Non-TASS
 ers.scheme.title = {0} scheme
 ers.scheme.title.plural = {0} schemes
 

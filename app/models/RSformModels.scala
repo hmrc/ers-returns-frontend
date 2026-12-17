@@ -243,7 +243,7 @@ case class RequestObject(
   // TODO: ADD TESTS
   def getPageTitle(useV6andV7: Boolean = false)(using messages: Messages): String =
     if (useV6andV7 && nonTassAliases.contains(getSchemeType.toUpperCase)) {
-      s"${messages(s"ers.scheme.NONTASS")} " +
+      s"${messages(s"ers.scheme.NON-TASS")} " +
         s"- ${messages("ers.scheme.title.plural", messages("ers.nontass.caption"))} " +
         s"- $getSchemeReference - ${DateUtils.getFullTaxYear(getTaxYear)}"
     } else {
@@ -268,7 +268,7 @@ case class RequestObject(
 
   def getSchemeHeadingName(useV6andV7: Boolean = false)(using messages: Messages): String =
     if (useV6andV7 && nonTassAliases.contains(getSchemeType.toUpperCase)) {
-      messages(s"ers.schemeDisplay.NONTASS")
+      messages(s"ers.schemeDisplay.NON-TASS")
     } else {
       schemeType.map(schemeName => messages(s"ers.schemeDisplay.${schemeName.toUpperCase}")).getOrElse("")
     }
