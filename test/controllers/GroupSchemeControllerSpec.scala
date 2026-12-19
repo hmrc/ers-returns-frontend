@@ -103,7 +103,7 @@ class GroupSchemeControllerSpec
     when(mockErsUtil.SCHEME_SIP).thenReturn("5")
     when(mockErsUtil.OPTION_YES).thenReturn("1")
     when(mockErsUtil.OPTION_NO).thenReturn("2")
-    when(mockErsUtil.getPageElement(any(), any(), any(), any())(using any())).thenCallRealMethod()
+    when(mockErsUtil.getPageElement(any(), any(), any(), any(), any())(using any())).thenCallRealMethod()
     when(mockErsUtil.companyLocation(any())).thenReturn("UK")
     when(mockErsUtil.buildAddressSummary(any())).thenReturn("addressSummary")
     when(mockErsUtil.MSG_CSOP).thenReturn(".csop.")

@@ -94,11 +94,12 @@ trait PageBuilder {
   val OPTION_MANUAL             = "man"
 
   // message file entry prefix
-  val MSG_CSOP: String  = ".csop."
-  val MSG_EMI: String   = ".emi."
-  val MSG_SAYE: String  = ".saye."
-  val MSG_SIP: String   = ".sip."
-  val MSG_OTHER: String = ".other."
+  val MSG_CSOP: String     = ".csop."
+  val MSG_EMI: String      = ".emi."
+  val MSG_SAYE: String     = ".saye."
+  val MSG_SIP: String      = ".sip."
+  val MSG_OTHER: String    = ".other."
+  val MSG_NON_TASS: String = ".nontass."
 
   val CSVFilesList: Map[String, List[CsvFiles]] = Map(
     (
@@ -153,15 +154,20 @@ trait PageBuilder {
   def getCsvFilesList(scheme: String): List[CsvFiles] =
     CSVFilesList.getOrElse(scheme, List[CsvFiles]())
 
-  def getPageElement(scheme: String, pageId: String, element: String, para: String = "")(using
-    messages: Messages
+  def getPageElement(scheme: String, pageId: String, element: String, para: String = "", useV6andV7: Boolean = false)(
+    using messages: Messages
   ): String =
     scheme match {
       case SCHEME_CSOP  => messages(pageId + MSG_CSOP + element, para)
       case SCHEME_EMI   => messages(pageId + MSG_EMI + element, para)
       case SCHEME_SAYE  => messages(pageId + MSG_SAYE + element, para)
       case SCHEME_SIP   => messages(pageId + MSG_SIP + element, para)
-      case SCHEME_OTHER => messages(pageId + MSG_OTHER + element, para)
+      case SCHEME_OTHER =>
+        if (useV6andV7) {
+          messages(pageId + MSG_NON_TASS + element, para)
+        } else {
+          messages(pageId + MSG_OTHER + element, para)
+        }
       case _            => DEFAULT
     }
 

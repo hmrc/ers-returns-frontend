@@ -116,7 +116,7 @@ class TrusteeBasedInUkControllerSpec
 
   "calling handleQuestionSubmit" should {
     "show the trustee based in UK form page with errors if the form is incorrectly filled" in {
-      when(mockErsUtil.getPageElement(any(), any(), any(), any())(using any())).thenReturn("test error message")
+      when(mockErsUtil.getPageElement(any(), any(), any(), any(), any())(using any())).thenReturn("test error message")
       val trusteeBasedData                                          = Map("bool" -> "")
       val form                                                      = RsFormMappings.trusteeBasedInUkForm().bind(trusteeBasedData)
       given authRequest: RequestWithOptionalAuthContext[AnyContent] = buildRequestWithAuth(

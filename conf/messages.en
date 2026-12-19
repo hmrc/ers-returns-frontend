@@ -9,12 +9,14 @@ ers.emi = Enterprise Management Incentives
 ers.saye = Save As You Earn
 ers.sip = Share Incentive Plan
 ers.other = Other
+ers.nontass = Non-tax advantaged share scheme
 
 ers.csop.caption = Company Share Option Plan scheme
 ers.emi.caption = Enterprise Management Incentives scheme
 ers.saye.caption = Save As You Earn scheme
 ers.sip.caption = Share Incentive Plan scheme
 ers.other.caption = Other scheme
+ers.nontass.caption = Non-tax advantaged share schemes
 
 ers.header = Submit your ERS annual return
 ers.app_title = Submit your ERS annual return
@@ -38,13 +40,16 @@ ers.scheme.EMI = EMI
 ers.scheme.SIP = SIP
 ers.scheme.SAYE = SAYE
 ers.scheme.OTHER = OTHER
+ers.scheme.NON-TASS = Non-TASS
 ers.scheme.title = {0} scheme
+ers.scheme.title.plural = {0} schemes
 
 ers.schemeDisplay.CSOP = Company Share Option Plan
 ers.schemeDisplay.SAYE = Save As You Earn
 ers.schemeDisplay.EMI = Enterprise Management Incentives
 ers.schemeDisplay.SIP = Share Incentive Plan
 ers.schemeDisplay.OTHER = Other schemes and arrangements
+ers.schemeDisplay.NONTASS = non-tax advantaged share scheme
 
 #********************************************************************
 # File upload messages
@@ -142,6 +147,7 @@ ers_start.csop.caption = Company Share Option Plan scheme
 ers_start.emi.caption = Enterprise Management Incentives scheme
 ers_start.saye.caption = Save As You Earn Plan scheme
 ers_start.other.caption = Other schemes and arrangements
+ers_start.nontass.caption = Non-tax advantaged share schemes
 
 ers_start.page_title = Submit your annual return – Employment Related Securities – GOV.UK
 ers_start.page_heading = Submit your annual return
@@ -716,22 +722,31 @@ ers_check_csv_file.sip.file1.file_name.v7 = SIP_Out_V7.csv
 
 ers_check_csv_file.other.file0.description = Grant of options
 ers_check_csv_file.other.file0.file_name = Other_Grants_V4.csv
+ers_check_csv_file.other.file0.file_name.v7 = Non-TASS_Grants_V7.csv
 ers_check_csv_file.other.file1.description = Other option events
 ers_check_csv_file.other.file1.file_name = Other_Options_V4.csv
+ers_check_csv_file.other.file1.file_name.v7 = Non-TASS_Options_V7.csv
 ers_check_csv_file.other.file2.description = Acquisition of securities
 ers_check_csv_file.other.file2.file_name = Other_Acquisition_V4.csv
+ers_check_csv_file.other.file2.file_name.v7 = Non-TASS_Acquisition_V7.csv
 ers_check_csv_file.other.file3.description = Restricted securities post-acquisition events
 ers_check_csv_file.other.file3.file_name = Other_RestrictedSecurities_V4.csv
+ers_check_csv_file.other.file3.file_name.v7 = Non-TASS_RestrictedSecurities_V7.csv
 ers_check_csv_file.other.file4.description = Receipt of other benefits from securities post-acquisition
 ers_check_csv_file.other.file4.file_name = Other_OtherBenefits_V4.csv
+ers_check_csv_file.other.file4.file_name.v7 = Non-TASS_OtherBenefits_V7.csv
 ers_check_csv_file.other.file5.description = Convertible securities post-acquisition
 ers_check_csv_file.other.file5.file_name = Other_Convertible_V4.csv
+ers_check_csv_file.other.file5.file_name.v7 = Non-TASS_Convertible_V7.csv
 ers_check_csv_file.other.file6.description = Discharge of notional loans post-acquisition
 ers_check_csv_file.other.file6.file_name = Other_Notional_V4.csv
+ers_check_csv_file.other.file6.file_name.v7 = Non-TASS_Notional_V7.csv
 ers_check_csv_file.other.file7.description = Artificial enhancement of market value. Value of securities post-acquisition
 ers_check_csv_file.other.file7.file_name = Other_Enhancement_V4.csv
+ers_check_csv_file.other.file7.file_name.v7 = Non-TASS_Enhancement_V7.csv
 ers_check_csv_file.other.file8.description = Securities sold for more than market value post-acquisition
 ers_check_csv_file.other.file8.file_name = Other_Sold_V4.csv
+ers_check_csv_file.other.file8.file_name.v7 = Non-TASS_Sold_V7.csv
 
 ers_check_file.title = Choose and check your spreadsheet
 ers_check_file.instruction = Choose the Open Document Spreadsheet (ODS, ODS file) that you want to check for formatting errors.

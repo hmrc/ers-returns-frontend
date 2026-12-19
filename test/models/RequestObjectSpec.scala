@@ -44,7 +44,7 @@ class RequestObjectSpec extends AnyWordSpecLike with Matchers with GuiceOneAppPe
         s"${messages(s"ers.scheme.${ersRequestObject.getSchemeType}")} - ${messages(s"ers.scheme.title", "Other")} - ${ersRequestObject.getSchemeReference} - ${DateUtils
             .getFullTaxYear(ersRequestObject.getTaxYear)}"
 
-      ersRequestObject.getPageTitle mustBe expected
+      ersRequestObject.getPageTitle() mustBe expected
     }
 
     "return a page title in Welsh with the correct format for scheme Other" in {
@@ -54,7 +54,7 @@ class RequestObjectSpec extends AnyWordSpecLike with Matchers with GuiceOneAppPe
         s"${messages(s"ers.scheme.${ersRequestObject.getSchemeType}")} - ${messages(s"ers.scheme.title", "Arall")} - ${ersRequestObject.getSchemeReference} - ${DateUtils
             .getFullTaxYear(ersRequestObject.getTaxYear)}"
 
-      ersRequestObject.getPageTitle mustBe expected
+      ersRequestObject.getPageTitle() mustBe expected
     }
 
     "return start page title in Welsh with the correct translation for scheme Other" in {

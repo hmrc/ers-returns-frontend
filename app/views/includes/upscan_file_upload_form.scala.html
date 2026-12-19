@@ -33,10 +33,11 @@
         schemeId: String,
         schemeName: String,
         fileId: String,
-        useCsopV5V7Templates: Boolean = false
+        useCsopV5V7Templates: Boolean = false,
+        useV6andV7: Boolean = false
 )(implicit messages: Messages, ersUtil: ERSUtil)
 
-@expectedFileName = @{ersUtil.getFileName(fileId, schemeId, useCsopV5V7Templates)}
+@expectedFileName = @{ersUtil.getFileName(fileId, schemeId, useCsopV5V7Templates, useV6andV7)}
 
 @* Derive message key for warning text from file type *@
 @csvOrOdsFileTypeKey = @{fileType.substring(1).toUpperCase}

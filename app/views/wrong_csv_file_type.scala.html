@@ -57,7 +57,7 @@
 
 @govuk_wrapper(title = pageTitle) {
 
-    @reference(requestObject.getPageTitle)
+    @reference(requestObject.getPageTitle(appConfig.useV6andV7Scheme))
 
     @hmrcPageHeading(PageHeading(text = heading))
 

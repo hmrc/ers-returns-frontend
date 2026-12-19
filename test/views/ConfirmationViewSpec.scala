@@ -23,30 +23,45 @@ import play.api.mvc.AnyContentAsEmpty
 import play.api.test.FakeRequest
 import utils.ERSUtil
 import views.html.confirmation
+import play.api.inject.guice.GuiceApplicationBuilder
+import play.api.Application
 
 class ConfirmationViewSpec extends ViewSpecBase with FileUploadFixtures {
 
-  private val view = app.injector.instanceOf[confirmation]
+  case class ConfirmationViewSpecSetup(useV6AndV7: Boolean = false) {
 
-  given ersUtil: ERSUtil                             = app.injector.instanceOf[ERSUtil]
-  given appConfig: ApplicationConfig                 = app.injector.instanceOf[ApplicationConfig]
-  given request: FakeRequest[AnyContentAsEmpty.type] = fakeRequest
-  given messages: Messages                           = testMessages
+    given app: Application = new GuiceApplicationBuilder()
+      .configure(
+        "microservice.services.features.scheme-version.use-V6-and-V7" -> useV6AndV7
+      )
+      .build()
+
+    val view = app.injector.instanceOf[confirmation]
+
+    given ersUtil: ERSUtil = app.injector.instanceOf[ERSUtil]
+
+    given appConfig: ApplicationConfig = app.injector.instanceOf[ApplicationConfig]
+
+    given request: FakeRequest[AnyContentAsEmpty.type] = fakeRequest
+
+    given messages: Messages = testMessages
+
+  }
 
   "confirmation view" should {
-    "show expected elements for CSOP page" in {
+    "show expected elements for CSOP page" in new ConfirmationViewSpecSetup() {
       val requestObjectWithCsopScheme = testRequestObject.copy(schemeType = Some("CSOP"))
       val doc                         = asDocument(view(requestObjectWithCsopScheme, "8 April 2016, 4:50pm", "", "2014/15", ""))
       hasExpectedElements(doc, schemeRef = "CSOP - Company Share Option Plan scheme - XA1100000000000 - 2014 to 2015")
     }
 
-    "show expected elements for OTHER page" in {
+    "show expected elements for OTHER page" in new ConfirmationViewSpecSetup() {
       val requestObjectWithCsopScheme = testRequestObject.copy(schemeType = Some("OTHER"))
       val doc                         = asDocument(view(requestObjectWithCsopScheme, "8 April 2016, 4:50pm", "", "2014/15", ""))
       hasExpectedElements(doc, schemeRef = "OTHER - Other scheme - XA1100000000000 - 2014 to 2015")
     }
 
-    "show expected elements for EMI page" in {
+    "show expected elements for EMI page" in new ConfirmationViewSpecSetup() {
       val requestObjectWithCsopScheme = testRequestObject.copy(schemeType = Some("EMI"))
       val doc                         = asDocument(view(requestObjectWithCsopScheme, "8 April 2016, 4:50pm", "", "2014/15", ""))
       hasExpectedElements(
@@ -55,16 +70,22 @@ class ConfirmationViewSpec extends ViewSpecBase with FileUploadFixtures {
       )
     }
 
-    "show expected elements for SIP page" in {
+    "show expected elements for SIP page" in new ConfirmationViewSpecSetup() {
       val requestObjectWithCsopScheme = testRequestObject.copy(schemeType = Some("SIP"))
       val doc                         = asDocument(view(requestObjectWithCsopScheme, "8 April 2016, 4:50pm", "", "2014/15", ""))
       hasExpectedElements(doc, schemeRef = "SIP - Share Incentive Plan scheme - XA1100000000000 - 2014 to 2015")
     }
 
-    "show expected elements for SAYE page" in {
+    "show expected elements for SAYE page" in new ConfirmationViewSpecSetup() {
       val requestObjectWithCsopScheme = testRequestObject.copy(schemeType = Some("SAYE"))
       val doc                         = asDocument(view(requestObjectWithCsopScheme, "8 April 2016, 4:50pm", "", "2014/15", ""))
       hasExpectedElements(doc, schemeRef = "SAYE - Save As You Earn scheme - XA1100000000000 - 2014 to 2015")
+    }
+
+    "show expected elements for Non-TASS page" in new ConfirmationViewSpecSetup(true) {
+      val requestObjectWithCsopScheme = testRequestObject.copy(schemeType = Some("Non-TASS"))
+      val doc = asDocument(view(requestObjectWithCsopScheme, "8 April 2016, 4:50pm", "", "2014/15", ""))
+      hasExpectedElements(doc, schemeRef = "Non-TASS - Non-tax advantaged share schemes schemes - XA1100000000000 - 2014 to 2015")
     }
   }
 

@@ -114,7 +114,8 @@ class ERSUtil @Inject() (val appConfig: ApplicationConfig)(using
   def getFileName(
     fileId: String,
     schemeId: String,
-    useCsopV5V7Templates: Boolean
+    useCsopV5V7Templates: Boolean,
+    useV6andV7: Boolean
   )(using messages: Messages): String = {
 
     val fileNameKey = getFileNameSuffix(schemeId == "1", useCsopV5V7Templates)

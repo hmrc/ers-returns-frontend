@@ -31,19 +31,26 @@ import scala.jdk.CollectionConverters.*
 
 class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
 
-  override given app: Application = new GuiceApplicationBuilder()
-    .configure(
-      "microservice.services.features.notification-banner.enabled"           -> true,
-      "microservice.services.features.notification-banner.pre-april-enabled" -> true
-    )
-    .build()
+  case class StartPageViewSpecSetup(useV6AndV7: Boolean = false) {
 
-  private val view = app.injector.instanceOf[start]
+    given app: Application = new GuiceApplicationBuilder()
+      .configure(
+        "microservice.services.features.notification-banner.enabled"           -> true,
+        "microservice.services.features.notification-banner.pre-april-enabled" -> true,
+        "microservice.services.features.scheme-version.use-V6-and-V7"          -> useV6AndV7
+      )
+      .build()
 
-  given ersUtil: ERSUtil                             = app.injector.instanceOf[ERSUtil]
-  given appConfig: ApplicationConfig                 = app.injector.instanceOf[ApplicationConfig]
-  given request: FakeRequest[AnyContentAsEmpty.type] = fakeRequest
-  given messages: Messages                           = testMessages
+    val view = app.injector.instanceOf[start]
+
+    given ersUtil: ERSUtil = app.injector.instanceOf[ERSUtil]
+
+    given appConfig: ApplicationConfig = app.injector.instanceOf[ApplicationConfig]
+
+    given request: FakeRequest[AnyContentAsEmpty.type] = fakeRequest
+
+    given messages: Messages = testMessages
+  }
 
   // for all pages except SIP scheme
   val expectedBullets: List[String] = List(
@@ -61,7 +68,7 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
 
   "start view" should {
 
-    "show expected page elements for CSOP scheme" in {
+    "show expected page elements for CSOP scheme" in new StartPageViewSpecSetup() {
 
       val expectedParagraphs = List(
         "CSOP - Company Share Option Plan scheme - XA1100000000000 - 2014 to 2015",
@@ -87,7 +94,7 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
       )
     }
 
-    "show expected page elements for EMI scheme" in {
+    "show expected page elements for EMI scheme" in new StartPageViewSpecSetup() {
 
       val expectedParagraphs = List(
         "EMI - Enterprise Management Incentives scheme - XA1100000000000 - 2014 to 2015",
@@ -113,7 +120,7 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
       )
     }
 
-    "show expected page elements for SIP scheme" in {
+    "show expected page elements for SIP scheme" in new StartPageViewSpecSetup() {
 
       val expectedParagraphs = List(
         "SIP - Share Incentive Plan scheme - XA1100000000000 - 2014 to 2015",
@@ -155,7 +162,7 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
       )
     }
 
-    "show expected page elements for SAYE scheme" in {
+    "show expected page elements for SAYE scheme" in new StartPageViewSpecSetup() {
 
       val expectedParagraphs = List(
         "SAYE - Save As You Earn scheme - XA1100000000000 - 2014 to 2015",
@@ -181,7 +188,7 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
       )
     }
 
-    "show expected page elements for OTHER scheme" in {
+    "show expected page elements for OTHER scheme" in new StartPageViewSpecSetup() {
 
       val expectedParagraphs = List(
         "OTHER - Other scheme - XA1100000000000 - 2014 to 2015",
@@ -202,6 +209,32 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
         doc,
         expectedBreadcrumb = "OTHER - Other scheme - XA1100000000000 - 2014 to 2015",
         expectedCaption = "Other schemes and arrangements",
+        expectedParagraphs = expectedParagraphs,
+        expectedBullets = expectedBullets
+      )
+    }
+
+    "show expected page elements for Non-TASS scheme" in new StartPageViewSpecSetup(true) {
+
+      val expectedParagraphs = List(
+        "Non-TASS - Non-tax advantaged share schemes schemes - XA1100000000000 - 2014 to 2015",
+        "You can use this service to:",
+        "If you have events to report you can get a template and guidance notes to help you to complete your end of year return.",
+        "You can check your employment related securities file for formatting errors before you submit your annual return.",
+        "For the establishing company and any participating group scheme members, you will need to provide the company’s:",
+        "Depending on your circumstances, you may also need:",
+        "You must keep a record of your employment related securities annual return for your company records. " +
+          "You will not be able to get a copy of this from HMRC at a later date.",
+        "The records you must keep are:"
+      )
+
+      val requestObject = testRequestObject.copy(schemeType = Some("OTHER"))
+      val doc           = asDocument(view(requestObject))
+
+      hasExpectedContent(
+        doc,
+        expectedBreadcrumb = "Non-TASS - Non-tax advantaged share schemes schemes - XA1100000000000 - 2014 to 2015",
+        expectedCaption = "Non-tax advantaged share schemes",
         expectedParagraphs = expectedParagraphs,
         expectedBullets = expectedBullets
       )
