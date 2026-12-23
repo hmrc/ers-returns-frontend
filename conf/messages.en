@@ -9,14 +9,14 @@ ers.emi = Enterprise Management Incentives
 ers.saye = Save As You Earn
 ers.sip = Share Incentive Plan
 ers.other = Other
-ers.non-tass = Non-tax advantaged share scheme
+ers.non-tass = Non-tax advantaged share
 
 ers.csop.caption = Company Share Option Plan scheme
 ers.emi.caption = Enterprise Management Incentives scheme
 ers.saye.caption = Save As You Earn scheme
 ers.sip.caption = Share Incentive Plan scheme
 ers.other.caption = Other scheme
-ers.non-tass.caption = Non-tax advantaged share schemes
+ers.non-tass.caption = Non-tax advantaged share scheme
 
 ers.header = Submit your ERS annual return
 ers.app_title = Submit your ERS annual return
@@ -42,14 +42,14 @@ ers.scheme.SAYE = SAYE
 ers.scheme.OTHER = OTHER
 ers.scheme.NON-TASS = Non-TASS
 ers.scheme.title = {0} scheme
-ers.scheme.title.plural = {0} schemes
+ers.scheme.title.plural = {0}s
 
 ers.schemeDisplay.CSOP = Company Share Option Plan
 ers.schemeDisplay.SAYE = Save As You Earn
 ers.schemeDisplay.EMI = Enterprise Management Incentives
 ers.schemeDisplay.SIP = Share Incentive Plan
 ers.schemeDisplay.OTHER = Other schemes and arrangements
-ers.schemeDisplay.NON-TASS = non-tax advantaged share scheme
+ers.schemeDisplay.NON-TASS = non-tax advantaged share
 
 #********************************************************************
 # File upload messages
@@ -192,6 +192,7 @@ ers_start.sip.company_lead_in = For the establishing company and any participati
 ers_start.saye.company_lead_in = For the scheme organiser and any participating group scheme members, you will need to provide the company’s:
 ers_start.csop.company_lead_in = For the scheme organiser and any participating group scheme members, you will need to provide the company’s:
 ers_start.other.company_lead_in = For the establishing company and any participating group scheme members, you will need to provide the company’s:
+ers_start.non-tass.company_lead_in = For the establishing company and any participating group scheme members, you will need to provide the company’s:
 
 ers_start.company_bullet_1 = name
 ers_start.company_bullet_2 = address
@@ -747,6 +748,63 @@ ers_check_csv_file.other.file7.file_name.v7 = Non-TASS_Enhancement_V7.csv
 ers_check_csv_file.other.file8.description = Securities sold for more than market value post-acquisition
 ers_check_csv_file.other.file8.file_name = Other_Sold_V4.csv
 ers_check_csv_file.other.file8.file_name.v7 = Non-TASS_Sold_V7.csv
+
+ers_check_csv_file.non-tass.file0.description = Grant of options
+ers_check_csv_file.non-tass.file0.file_name.v7 = Non-TASS_Grants_V7.csv
+ers_check_csv_file.non-tass.file1.description = non-tass option events
+ers_check_csv_file.non-tass.file1.file_name.v7 = Non-TASS_Options_V7.csv
+ers_check_csv_file.non-tass.file2.description = Acquisition of securities
+ers_check_csv_file.non-tass.file2.file_name.v7 = Non-TASS_Acquisition_V7.csv
+ers_check_csv_file.non-tass.file3.description = Restricted securities post-acquisition events
+ers_check_csv_file.non-tass.file3.file_name.v7 = Non-TASS_RestrictedSecurities_V7.csv
+ers_check_csv_file.non-tass.file4.description = Receipt of non-tass benefits from securities post-acquisition
+ers_check_csv_file.non-tass.file4.file_name.v7 = Non-TASS_non-tassBenefits_V7.csv
+ers_check_csv_file.non-tass.file5.description = Convertible securities post-acquisition
+ers_check_csv_file.non-tass.file5.file_name.v7 = Non-TASS_Convertible_V7.csv
+ers_check_csv_file.non-tass.file6.description = Discharge of notional loans post-acquisition
+ers_check_csv_file.non-tass.file6.file_name.v7 = Non-TASS_Notional_V7.csv
+ers_check_csv_file.non-tass.file7.description = Artificial enhancement of market value. Value of securities post-acquisition
+ers_check_csv_file.non-tass.file7.file_name.v7 = Non-TASS_Enhancement_V7.csv
+ers_check_csv_file.non-tass.file8.description = Securities sold for more than market value post-acquisition
+ers_check_csv_file.non-tass.file8.file_name.v7 = Non-TASS_Sold_V7.csv
+
+ers_check_csv_file.non_tass.file0.description = Grant of options
+ers_check_csv_file.non_tass.file0.file_name.v7 = non_tass_Grants_V7.csv
+ers_check_csv_file.non_tass.file1.description = non_tass option events
+ers_check_csv_file.non_tass.file1.file_name.v7 = non_tass_Options_V7.csv
+ers_check_csv_file.non_tass.file2.description = Acquisition of securities
+ers_check_csv_file.non_tass.file2.file_name.v7 = non_tass_Acquisition_V7.csv
+ers_check_csv_file.non_tass.file3.description = Restricted securities post-acquisition events
+ers_check_csv_file.non_tass.file3.file_name.v7 = non_tass_RestrictedSecurities_V7.csv
+ers_check_csv_file.non_tass.file4.description = Receipt of non_tass benefits from securities post-acquisition
+ers_check_csv_file.non_tass.file4.file_name.v7 = non_tass_non_tassBenefits_V7.csv
+ers_check_csv_file.non_tass.file5.description = Convertible securities post-acquisition
+ers_check_csv_file.non_tass.file5.file_name.v7 = non_tass_Convertible_V7.csv
+ers_check_csv_file.non_tass.file6.description = Discharge of notional loans post-acquisition
+ers_check_csv_file.non_tass.file6.file_name.v7 = non_tass_Notional_V7.csv
+ers_check_csv_file.non_tass.file7.description = Artificial enhancement of market value. Value of securities post-acquisition
+ers_check_csv_file.non_tass.file7.file_name.v7 = non_tass_Enhancement_V7.csv
+ers_check_csv_file.non_tass.file8.description = Securities sold for more than market value post-acquisition
+ers_check_csv_file.non_tass.file8.file_name.v7 = non_tass_Sold_V7.csv
+
+ers_check_csv_file.nontass.file0.description = Grant of options
+ers_check_csv_file.nontass.file0.file_name.v7 = nontass_Grants_V7.csv
+ers_check_csv_file.nontass.file1.description = nontass option events
+ers_check_csv_file.nontass.file1.file_name.v7 = nontass_Options_V7.csv
+ers_check_csv_file.nontass.file2.description = Acquisition of securities
+ers_check_csv_file.nontass.file2.file_name.v7 = nontass_Acquisition_V7.csv
+ers_check_csv_file.nontass.file3.description = Restricted securities post-acquisition events
+ers_check_csv_file.nontass.file3.file_name.v7 = nontass_RestrictedSecurities_V7.csv
+ers_check_csv_file.nontass.file4.description = Receipt of nontass benefits from securities post-acquisition
+ers_check_csv_file.nontass.file4.file_name.v7 = nontass_nontassBenefits_V7.csv
+ers_check_csv_file.nontass.file5.description = Convertible securities post-acquisition
+ers_check_csv_file.nontass.file5.file_name.v7 = nontass_Convertible_V7.csv
+ers_check_csv_file.nontass.file6.description = Discharge of notional loans post-acquisition
+ers_check_csv_file.nontass.file6.file_name.v7 = nontass_Notional_V7.csv
+ers_check_csv_file.nontass.file7.description = Artificial enhancement of market value. Value of securities post-acquisition
+ers_check_csv_file.nontass.file7.file_name.v7 = nontass_Enhancement_V7.csv
+ers_check_csv_file.nontass.file8.description = Securities sold for more than market value post-acquisition
+ers_check_csv_file.nontass.file8.file_name.v7 = nontass_Sold_V7.csv
 
 ers_check_file.title = Choose and check your spreadsheet
 ers_check_file.instruction = Choose the Open Document Spreadsheet (ODS, ODS file) that you want to check for formatting errors.

@@ -31,9 +31,11 @@ class FileUploadErrorsOdsViewSpec extends ViewSpecBase with FileUploadFixtures w
 
   case class FileUploadErrorsOdsViewSpecSetup(useV6AndV7: Boolean = false) {
 
+    val enableV6AndV7Date: String = if (useV6AndV7) "2016-01-01" else "2099-01-01"
+
     given app: Application = new GuiceApplicationBuilder()
       .configure(
-        "microservice.services.features.scheme-version.use-V6-and-V7" -> useV6AndV7
+        "microservice.services.features.dates.use-V6-and-V7-enabled-from" -> enableV6AndV7Date
       )
       .build()
 

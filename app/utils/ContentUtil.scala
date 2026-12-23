@@ -33,13 +33,12 @@ trait ContentUtil {
     }
 
   def getSchemeAbbreviation(schemeType: String, useV6andV7Scheme: Boolean = false)(using messages: Messages): String =
-    // TODO: Is the second part of this abbreviation needed??
     schemeType.toLowerCase match {
       case "1" | "csop"                                        => Messages("ers.csop")
       case "2" | "emi"                                         => Messages("ers.emi")
       case "4" | "saye"                                        => Messages("ers.saye")
       case "5" | "sip"                                         => Messages("ers.sip")
-      case "3" | "other" | "nontass" | "non-tass" | "non_tass" => // TODO: CLEAN UP MATCHES
+      case "3" | "other" | "nontass" | "non-tass" | "non_tass" =>
         if (useV6andV7Scheme) {
           Messages("ers.non-tass")
         } else {

@@ -27,11 +27,12 @@ trait PageBuilder {
   val OVERSEAS        = "Overseas"
 
   // Schemes
-  val CSOP: String  = "CSOP"
-  val EMI: String   = "EMI"
-  val SAYE: String  = "SAYE"
-  val SIP: String   = "SIP"
-  val OTHER: String = "OTHER"
+  val CSOP: String               = "CSOP"
+  val EMI: String                = "EMI"
+  val SAYE: String               = "SAYE"
+  val SIP: String                = "SIP"
+  val OTHER: String              = "OTHER"
+  val NONTASSALIAS: List[String] = List("NONTASS", "NON-TASS", "NON_TASS")
 
   // Schemes
   val SCHEME_CSOP: String  = "1"
@@ -101,6 +102,18 @@ trait PageBuilder {
   val MSG_OTHER: String    = ".other."
   val MSG_NON_TASS: String = ".non-tass."
 
+  val otherCSVFiles: List[CsvFiles] = List(
+    CsvFiles(FILE_OTHER_GRANTS),
+    CsvFiles(FILE_OTHER_OPTIONS),
+    CsvFiles(FILE_OTHER_ACQUISITION),
+    CsvFiles(FILE_OTHER_RESTRICTED),
+    CsvFiles(FILE_OTHER_BENEFITS),
+    CsvFiles(FILE_OTHER_CONVERTABLE),
+    CsvFiles(FILE_OTHER_NOTIONAL),
+    CsvFiles(FILE_OTHER_ENCHANCEMENT),
+    CsvFiles(FILE_OTHER_SOLD)
+  )
+
   val CSVFilesList: Map[String, List[CsvFiles]] = Map(
     (
       EMI,
@@ -122,17 +135,7 @@ trait PageBuilder {
     ),
     (
       OTHER,
-      List(
-        CsvFiles(FILE_OTHER_GRANTS),
-        CsvFiles(FILE_OTHER_OPTIONS),
-        CsvFiles(FILE_OTHER_ACQUISITION),
-        CsvFiles(FILE_OTHER_RESTRICTED),
-        CsvFiles(FILE_OTHER_BENEFITS),
-        CsvFiles(FILE_OTHER_CONVERTABLE),
-        CsvFiles(FILE_OTHER_NOTIONAL),
-        CsvFiles(FILE_OTHER_ENCHANCEMENT),
-        CsvFiles(FILE_OTHER_SOLD)
-      )
+      otherCSVFiles
     ),
     (
       SAYE,
@@ -149,7 +152,7 @@ trait PageBuilder {
         CsvFiles(FILE_SIP_OUT)
       )
     )
-  )
+  ) ++ NONTASSALIAS.map(alias => (alias, otherCSVFiles))
 
   def getCsvFilesList(scheme: String): List[CsvFiles] =
     CSVFilesList.getOrElse(scheme, List[CsvFiles]())

@@ -35,7 +35,7 @@
 )(implicit request: RequestHeader, messages: Messages, ersUtil: ERSUtil, appConfig: ApplicationConfig)
 
 @schemeId = @{requestObject.getSchemeId}
-@headingCaption = @{requestObject.getSchemeNameCaptionForDisplay}
+@headingCaption = @{requestObject.getSchemeNameCaptionForDisplay(appConfig.useV6andV7Scheme)}
 @schemeName = @{requestObject.getSchemeHeadingName(appConfig.useV6andV7Scheme)}
 
 
@@ -73,6 +73,7 @@
 		schemeId = schemeId,
 		schemeName = schemeName,
 		fileId = "",
+useV6andV7 = appConfig.useV6andV7Scheme
 	)
 
 }

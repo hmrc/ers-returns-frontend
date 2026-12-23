@@ -33,11 +33,13 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
 
   case class StartPageViewSpecSetup(useV6AndV7: Boolean = false) {
 
+    val enableV6AndV7Date: String = if (useV6AndV7) "2016-01-01" else "2099-01-01"
+
     given app: Application = new GuiceApplicationBuilder()
       .configure(
         "microservice.services.features.notification-banner.enabled"           -> true,
         "microservice.services.features.notification-banner.pre-april-enabled" -> true,
-        "microservice.services.features.scheme-version.use-V6-and-V7"          -> useV6AndV7
+        "microservice.services.features.dates.use-V6-and-V7-enabled-from"      -> enableV6AndV7Date
       )
       .build()
 
@@ -217,7 +219,7 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
     "show expected page elements for Non-TASS scheme" in new StartPageViewSpecSetup(true) {
 
       val expectedParagraphs = List(
-        "Non-TASS - Non-tax advantaged share schemes schemes - XA1100000000000 - 2014 to 2015",
+        "Non-TASS - Non-tax advantaged share schemes - XA1100000000000 - 2014 to 2015",
         "You can use this service to:",
         "If you have events to report you can get a template and guidance notes to help you to complete your end of year return.",
         "You can check your employment related securities file for formatting errors before you submit your annual return.",
@@ -228,12 +230,12 @@ class StartPageViewSpec extends ViewSpecBase with FileUploadFixtures {
         "The records you must keep are:"
       )
 
-      val requestObject = testRequestObject.copy(schemeType = Some("OTHER"))
+      val requestObject = testRequestObject.copy(schemeType = Some("NON-TASS"))
       val doc           = asDocument(view(requestObject))
 
       hasExpectedContent(
         doc,
-        expectedBreadcrumb = "Non-TASS - Non-tax advantaged share schemes schemes - XA1100000000000 - 2014 to 2015",
+        expectedBreadcrumb = "Non-TASS - Non-tax advantaged share schemes - XA1100000000000 - 2014 to 2015",
         expectedCaption = "Non-tax advantaged share schemes",
         expectedParagraphs = expectedParagraphs,
         expectedBullets = expectedBullets

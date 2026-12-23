@@ -139,6 +139,15 @@ class ContentUtilTest
     }
   }
 
+  Seq("3", "other", "nontass", "non-tass", "non_tass").foreach { (schemeType: String) =>
+    "getSchemeAbbreviation" should {
+      s"return NON-TASS scheme abbreviation when passed $schemeType when useV6andV7Scheme is set to true" in {
+        val result = ContentUtil.getSchemeAbbreviation(schemeType, useV6andV7Scheme = true)
+        result shouldBe Messages("ers.non-tass")
+      }
+    }
+  }
+
   "getSchemeAbbreviation" should {
     "return \"\" scheme abbreviation for any other scheme type e.g. \"9\"" in {
       val schemeType = "9"
