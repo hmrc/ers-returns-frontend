@@ -35,8 +35,8 @@
 )(implicit request: RequestHeader, messages: Messages, ersUtil: ERSUtil, appConfig: ApplicationConfig)
 
 @schemeId = @{requestObject.getSchemeId}
-@headingCaption = @{requestObject.getSchemeNameCaptionForDisplay}
-@schemeName = @{requestObject.getSchemeHeadingName}
+@headingCaption = @{requestObject.getSchemeNameCaptionForDisplay(appConfig.useV6andV7Scheme)}
+@schemeName = @{requestObject.getSchemeHeadingName(appConfig.useV6andV7Scheme)}
 
 
 @scripts = {
@@ -51,7 +51,7 @@
 
 @govuk_wrapper(title = pageTitle, Some(scripts)) {
 
-	@reference(requestObject.getPageTitle)
+	@reference(requestObject.getPageTitle(appConfig.useV6andV7Scheme))
 
 	@govukBackLink(BackLink(
 		content = Text(messages("ers.back")),
@@ -73,6 +73,7 @@
 		schemeId = schemeId,
 		schemeName = schemeName,
 		fileId = "",
+useV6andV7 = appConfig.useV6andV7Scheme
 	)
 
 }

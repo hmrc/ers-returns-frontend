@@ -23,7 +23,7 @@
 
 @govuk_wrapper(title = messages("ers.incorrect_file_name.title")) {
 
-    @reference(requestObject.getPageTitle)
+    @reference(requestObject.getPageTitle(appConfig.useV6andV7Scheme))
 
     @hmrcPageHeading(
         PageHeading(text = messages("ers.incorrect_file_name.heading"))

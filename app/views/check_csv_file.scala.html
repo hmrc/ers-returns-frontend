@@ -32,7 +32,7 @@
 @schemeId = @{requestObject.getSchemeId}
 
 @govuk_wrapper(title = messages("ers.choose_csv_files.page_title")) {
-    @reference(requestObject.getPageTitle)
+    @reference(requestObject.getPageTitle(appConfig.useV6andV7Scheme))
 
     @govukBackLink(BackLink(
         content = Text(messages("ers.back")),
@@ -69,7 +69,7 @@
             name = s"choose-${requestObject.getSchemeName.toLowerCase}-csv-type",
             items = csvFilesList.files.map { file =>
                 CheckboxItem(
-                    content = Text(ersUtil.getPageElement(schemeId, ersUtil.PAGE_CHECK_CSV_FILE, file.fileId + ".description")),
+                    content = Text(ersUtil.getPageElement(schemeId, ersUtil.PAGE_CHECK_CSV_FILE, file.fileId + ".description", "", useV6andV7 = appConfig.useV6andV7Scheme)),
                     value = file.fileId,
                     name = Some(s"files[${file.fileId.last}].fileId"),
                     id = Some(file.fileId)

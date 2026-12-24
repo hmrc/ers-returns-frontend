@@ -38,13 +38,32 @@ class RequestObjectSpec extends AnyWordSpecLike with Matchers with GuiceOneAppPe
 
   "RequestObject" should {
 
+    Seq("OTHER", "NONTASS", "NON-TASS", "NON_TASS").foreach { scheme =>
+      s"return a page title with the correct format for all variations of NON-TASS ($scheme)" in {
+
+        val expected =
+          s"Non-TASS - Non-tax advantaged share schemes - ${ersRequestObject.getSchemeReference} - ${DateUtils.getFullTaxYear(ersRequestObject.getTaxYear)}"
+
+        ersRequestObject.copy(schemeType = Some(scheme)).getPageTitle(useV6andV7 = true) mustBe expected
+      }
+
+      s"return a page title in Welsh with the correct format for all variations of NON-TASS ($scheme)" in {
+        given messages: Messages = messagesApi.preferred(Seq(Lang.get("cy").get))
+
+        val expected =
+          s"Dimm-TASS - Cynllun Cynlluniau nad ydyn nhw’n gynlluniau â manteision treth - ${ersRequestObject.getSchemeReference} - ${DateUtils.getFullTaxYear(ersRequestObject.getTaxYear)}"
+
+        ersRequestObject.copy(schemeType = Some(scheme)).getPageTitle(useV6andV7 = true) mustBe expected
+      }
+    }
+
     "return a page title with the correct format" in {
 
       val expected =
         s"${messages(s"ers.scheme.${ersRequestObject.getSchemeType}")} - ${messages(s"ers.scheme.title", "Other")} - ${ersRequestObject.getSchemeReference} - ${DateUtils
             .getFullTaxYear(ersRequestObject.getTaxYear)}"
 
-      ersRequestObject.getPageTitle mustBe expected
+      ersRequestObject.getPageTitle() mustBe expected
     }
 
     "return a page title in Welsh with the correct format for scheme Other" in {
@@ -54,7 +73,7 @@ class RequestObjectSpec extends AnyWordSpecLike with Matchers with GuiceOneAppPe
         s"${messages(s"ers.scheme.${ersRequestObject.getSchemeType}")} - ${messages(s"ers.scheme.title", "Arall")} - ${ersRequestObject.getSchemeReference} - ${DateUtils
             .getFullTaxYear(ersRequestObject.getTaxYear)}"
 
-      ersRequestObject.getPageTitle mustBe expected
+      ersRequestObject.getPageTitle() mustBe expected
     }
 
     "return start page title in Welsh with the correct translation for scheme Other" in {
@@ -63,11 +82,17 @@ class RequestObjectSpec extends AnyWordSpecLike with Matchers with GuiceOneAppPe
       messages("ers_start.page_title", ersRequestObject.getSchemeNameForDisplay) must include("Arall")
     }
 
-    "return the correct scheme id" in {
-
-      val expected = "3"
-
-      ersRequestObject.getSchemeId mustBe expected
+    Seq(
+      ("CSOP", "1"),
+      ("EMI", "2"),
+      ("SAYE", "4"),
+      ("SIP", "5"),
+      ("OTHER", "3"),
+      ("NON-TASS", "3")
+    ).foreach { (schemeAndSchemeId: (String, String)) =>
+      s"return the correct scheme id for ${schemeAndSchemeId._1}" in {
+        ersRequestObject.copy(schemeType = Some(schemeAndSchemeId._1)).getSchemeId mustBe schemeAndSchemeId._2
+      }
     }
 
     "return an instance of SchemeInfo with the correct field" in {
@@ -152,6 +177,41 @@ class RequestObjectSpec extends AnyWordSpecLike with Matchers with GuiceOneAppPe
     }
   }
 
+  "RequestObject.getSchemeHeadingName" should {
+
+    val otherSchemeWithHeading = ("OTHER", "Other schemes and arrangements")
+
+    val schemesWithHeadings = Seq(
+      ("CSOP", "Company Share Option Plan"),
+      ("SAYE", "Save As You Earn"),
+      ("EMI", "Enterprise Management Incentives"),
+      ("SIP", "Share Incentive Plan")
+    )
+
+    val nonTassAndAliasesSchemesWithHeadings =
+      Seq(
+        ("OTHER", "non-tax advantaged share"),
+        ("NONTASS", "non-tax advantaged share"),
+        ("NON-TASS", "non-tax advantaged share"),
+        ("NON_TASS", "non-tax advantaged share")
+      )
+
+    (schemesWithHeadings :+ otherSchemeWithHeading).foreach { (schemeWithHeading: (String, String)) =>
+      s"return the correct scheme heading name when passed ${schemeWithHeading._1} with useV6andV7 set to false" in {
+        ersRequestObject
+          .copy(schemeType = Some(schemeWithHeading._1))
+          .getSchemeHeadingName() mustBe schemeWithHeading._2
+      }
+    }
+
+    (schemesWithHeadings ++ nonTassAndAliasesSchemesWithHeadings).foreach { (schemeWithHeading: (String, String)) =>
+      s"return the correct scheme heading name when passed ${schemeWithHeading._1} with useV6andV7 set to true" in {
+        ersRequestObject.copy(schemeType = Some(schemeWithHeading._1)).getSchemeHeadingName(true) mustBe
+          schemeWithHeading._2
+      }
+    }
+  }
+
   "RequestObject.getSchemeWithArticle" should {
     "prepend 'an' for schemes beginning with vowel when lang code is 'en'" in {
       given messages: Messages = englishMessages
@@ -176,6 +236,13 @@ class RequestObjectSpec extends AnyWordSpecLike with Matchers with GuiceOneAppPe
       given messages: Messages     = frenchMessages
       val result                   = RequestObject.getSchemeWithArticle("CSOP")
       result mustBe "a CSOP"
+    }
+
+    "return non-tax advantaged share when passed non-tax advantaged share" in {
+      given messages: Messages = englishMessages
+
+      val result = RequestObject.getSchemeWithArticle("non-tax advantaged share")
+      result mustBe "a non-tax advantaged share"
     }
   }
 

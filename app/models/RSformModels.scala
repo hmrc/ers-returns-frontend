@@ -218,6 +218,8 @@ case class RequestObject(
   hmac: Option[String]
 ) {
 
+  val nonTassAliases: Seq[String] = Seq("OTHER", "NONTASS", "NON-TASS", "NON_TASS")
+
   private def toSchemeInfo: SchemeInfo =
     SchemeInfo(
       getSchemeReference,
@@ -238,10 +240,16 @@ case class RequestObject(
       None
     )
 
-  def getPageTitle(using messages: Messages): String =
-    s"${messages(s"ers.scheme.${getSchemeType.toUpperCase}")} " +
-      s"- ${messages("ers.scheme.title", getSchemeNameForDisplay)} " +
-      s"- $getSchemeReference - ${DateUtils.getFullTaxYear(getTaxYear)}"
+  def getPageTitle(useV6andV7: Boolean = false)(using messages: Messages): String =
+    if (useV6andV7 && nonTassAliases.contains(getSchemeType.toUpperCase)) {
+      s"${messages(s"ers.scheme.NON-TASS")} " +
+        s"- ${messages("ers.scheme.title.plural", messages("ers.non-tass.caption"))} " +
+        s"- $getSchemeReference - ${DateUtils.getFullTaxYear(getTaxYear)}"
+    } else {
+      s"${messages(s"ers.scheme.${getSchemeType.toUpperCase}")} " +
+        s"- ${messages("ers.scheme.title", getSchemeNameForDisplay)} " +
+        s"- $getSchemeReference - ${DateUtils.getFullTaxYear(getTaxYear)}"
+    }
 
   def getTaxYear: String = taxYear.getOrElse("")
 
@@ -254,11 +262,21 @@ case class RequestObject(
   def getSchemeNameForDisplay(using messages: Messages): String =
     if (schemeName.isDefined) messages(s"ers.${getSchemeType.toLowerCase}") else ""
 
-  def getSchemeNameCaptionForDisplay(using messages: Messages): String =
-    if (schemeName.isDefined) messages(s"ers.${getSchemeType.toLowerCase}.caption") else ""
+  def getSchemeNameCaptionForDisplay(useV6andV7: Boolean = false)(using messages: Messages): String =
+    if (useV6andV7 && nonTassAliases.contains(getSchemeType.toUpperCase)) {
+      messages("ers.non-tass.caption")
+    } else if (schemeName.isDefined) {
+      messages(s"ers.${getSchemeType.toLowerCase}.caption")
+    } else {
+      ""
+    }
 
-  def getSchemeHeadingName(using messages: Messages): String =
-    schemeType.map(schemeName => messages(s"ers.schemeDisplay.${schemeName.toUpperCase}")).getOrElse("")
+  def getSchemeHeadingName(useV6andV7: Boolean = false)(using messages: Messages): String =
+    if (useV6andV7 && nonTassAliases.contains(getSchemeType.toUpperCase)) {
+      messages(s"ers.schemeDisplay.NON-TASS")
+    } else {
+      schemeType.map(schemeName => messages(s"ers.schemeDisplay.${schemeName.toUpperCase}")).getOrElse("")
+    }
 
   def getEmpRef: String = empRef.getOrElse("")
 
@@ -277,13 +295,16 @@ case class RequestObject(
       getNVPair("ts", ts)
 
   def getSchemeId: String =
-    getSchemeType.toUpperCase match {
-      case "CSOP"  => "1"
-      case "EMI"   => "2"
-      case "SAYE"  => "4"
-      case "SIP"   => "5"
-      case "OTHER" => "3"
-      case _       => ""
+    if (nonTassAliases.contains(getSchemeType.toUpperCase)) { "3" }
+    else {
+      getSchemeType.toUpperCase match {
+        case "CSOP"  => "1"
+        case "EMI"   => "2"
+        case "SAYE"  => "4"
+        case "SIP"   => "5"
+        case "OTHER" => "3"
+        case _       => ""
+      }
     }
 
   private def getNVPair(paramName: String, value: Option[String]): String =
@@ -292,16 +313,25 @@ case class RequestObject(
 }
 
 object RequestObject {
+
   given formatRequestObject: OFormat[RequestObject] = Json.format[RequestObject]
 
   def getSchemeWithArticle(schemeType: String)(using messages: Messages): String =
     messages.lang.code match {
       case "en" =>
-        val article = if (startsWithVowel(schemeType)) "an" else "a"
-        s"$article $schemeType"
-
-      case _ => // cy
-        if (schemeType == "OTHER") messages(s"ers.scheme.$schemeType") else schemeType
+        val article               = if (startsWithVowel(schemeType)) "an" else "a"
+        val schemeWithCorrectCase = if (schemeType == "NON-TASS") {
+          messages(s"ers.scheme.$schemeType")
+        } else if (schemeType == "non-tax advantaged share") {
+          schemeType
+        } else {
+          schemeType.trim.toUpperCase
+        }
+        s"$article $schemeWithCorrectCase"
+      case _    => // cy
+        if (schemeType == "OTHER") messages(s"ers.scheme.$schemeType")
+        else if (schemeType == "NON-TASS") messages(s"ers.scheme.$schemeType")
+        else schemeType
     }
 
   def getSchemeTypeForOdsSchemeMismatch(schemeType: String)(using messages: Messages): String =

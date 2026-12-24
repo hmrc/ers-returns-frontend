@@ -75,7 +75,8 @@ class CsvFileUploadController @Inject() (
           ersUtil.getFileName(
             upscanIds.fileId,
             requestObject.getSchemeId,
-            useCsopV5OrV7Templates(requestObject.taxYear, requestObject.schemeType)
+            useCsopV5OrV7Templates(requestObject.taxYear, requestObject.schemeType),
+            appConfig.useV6andV7Scheme
           )
         )
       _                                = auditEvents.auditSelectedCsvRadioButtons(allSelectedCsvFiles)

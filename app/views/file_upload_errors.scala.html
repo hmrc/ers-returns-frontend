@@ -28,7 +28,7 @@
 
 @govuk_wrapper(title = messages("file_upload_errors.title") + " " + messages("ers.title.postfix")) {
 
-	@reference(requestObject.getPageTitle)
+	@reference(requestObject.getPageTitle(appConfig.useV6andV7Scheme))
 
 	@hmrcPageHeading(PageHeading(
 		text = messages("file_upload_errors.heading")
