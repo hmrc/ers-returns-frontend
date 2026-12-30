@@ -2,7 +2,7 @@ import sbt.*
 
 object AppDependencies {
 
-  private val openHtmlVersion  = "1.1.34"
+  private val openHtmlVersion  = "1.5.8"
   private val bootstrapVersion = "10.10.0"
   private val mongoVersion     = "2.15.0"
 
