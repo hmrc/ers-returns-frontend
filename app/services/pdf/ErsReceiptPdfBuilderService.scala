@@ -126,10 +126,9 @@ class ErsReceiptPdfBuilderService @Inject() (val countryCodes: CountryCodes)(usi
     builder
       .useColorProfile(IOUtils.toByteArray(getClass.getResourceAsStream("/resources/sRGB-Color-Space-Profile.icm")))
       .useFont(new File(getClass.getResource("/resources/ArialMT.ttf").toURI), "arial")
-      .usePdfUaAccessbility(true)
+      .usePdfUaAccessibility(true)
       .usePdfAConformance(PdfRendererBuilder.PdfAConformance.PDFA_2_B)
       .withHtmlContent(html, "/")
-      .useFastMode
       .useSVGDrawer(new BatikSVGDrawer())
       .toStream(os)
       .run()
